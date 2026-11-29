@@ -1,0 +1,40 @@
+{
+  "reel1": {
+    "photo": "runner running uphill road",
+    "frames": [
+      { "s": "MONDAY TRAINING TIP", "b": "Hate hills?", "h": "They're free speedwork.", "u": "3 hill sessions for any runner." },
+      { "s": "NUMBER 1", "b": "Short and", "h": "punchy", "u": "8 x 30 seconds up, hard. Walk or jog back down." },
+      { "s": "NUMBER 2", "b": "Long and", "h": "steady", "u": "5 x 2 minutes up at a strong, even effort. Jog down." },
+      { "s": "NUMBER 3", "b": "The hilly", "h": "easy run", "u": "Pick a rolling route. Easy effort, even when the pace drops." },
+      { "s": "THE RULE", "b": "Run hills by", "h": "effort, not pace", "u": "Tall posture, short steps, arms working." },
+      { "s": "HILL DAY?", "b": "Save this for your", "h": "next hill session", "u": "Pick one and try it this week." }
+    ],
+    "caption": "Hate hills? They're free speedwork.\nShort and punchy, long and steady, or a hilly easy run. Pick one this week and run it by effort, not pace.\nSave this for your next hill session.\n\n#hillrepeats #hilltraining #runningtips #mondaymotivation #PaceShark"
+  },
+  "reel2": {
+    "photo": "tired runner sitting bench",
+    "frames": [
+      { "s": "READ YOUR BODY", "b": "Legs feel like concrete", "h": "every single run?", "u": "4 signs you need an easier week." },
+      { "s": "SIGN 1", "b": "Easy runs feel", "h": "hard", "u": "Same pace as always, but it feels like a tempo." },
+      { "s": "SIGN 2", "b": "You're tired but", "h": "can't sleep", "u": "Wired at night, flat in the morning." },
+      { "s": "SIGN 3", "b": "You dread runs", "h": "you used to love", "u": "When running feels like a chore, listen." },
+      { "s": "SIGN 4", "b": "Niggles that", "h": "won't go away", "u": "The same ache, run after run." },
+      { "s": "THE FIX", "b": "Back off for", "h": "a few days", "u": "Shorter, easier runs. Fitness doesn't vanish in a week. If pain hangs around, get it checked." },
+      { "s": "YOUR TURN", "b": "Which race are you", "h": "training for?", "u": "Tell me below." }
+    ],
+    "caption": "Legs feel like concrete every single run? Your body might be asking for an easier week.\nEasy runs that feel hard, bad sleep, dreading runs and niggles that hang around are all worth listening to.\nWhich race are you training for? Tell me below.\n\n#recoveryweek #restday #overtraining #runnerlife #PaceShark"
+  },
+  "carousel": {
+    "photo": "group runners christmas lights",
+    "slides": [
+      { "kind": "cover", "small": "IT'S DECEMBER", "big": "5 things that happen at every", "hl": "run club in December", "sub": "You'll recognise all of them. Swipe." },
+      { "n": 1, "tag": "December", "title": "THE TINSEL RUN", "head": "Someone turns up in a Santa hat.", "body": "By the end of the month, half the club is running in tinsel and nobody remembers who started it." },
+      { "n": 2, "tag": "December", "title": "THE HOLIDAY CREW", "head": "New faces from out of town.", "body": "Visitors on holiday join the Saturday run and somehow keep up with the fast group." },
+      { "n": 3, "tag": "December", "title": "THE PARTY", "head": "The year-end function.", "body": "Prize-giving, speeches that run long, and the one person who goes for a run the next morning anyway." },
+      { "n": 4, "tag": "December", "title": "THE FAITHFUL", "head": "Someone never takes a break.", "body": "Training for a race in the new year, they're out every morning while everyone else sleeps in." },
+      { "n": 5, "tag": "December", "title": "THE RESOLUTION", "head": "Next year's race list starts now.", "body": "One coffee stop, three new entries. Somebody always talks the group into a race they swore they'd never do." },
+      { "kind": "cta", "small": "SOUND FAMILIAR?", "big": "Send this to your", "hl": "club's WhatsApp group", "sub": "Everyone knows who wore the Santa hat." }
+    ],
+    "caption": "December at a run club is a season of its own.\nSanta hats, holiday visitors, the year-end party, the one who never takes a break, and next year's race list.\nSend this to your club's WhatsApp group.\n\n#runclub #decemberrunning #runningcommunity #festiverun #PaceShark"
+  }
+}
