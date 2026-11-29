@@ -36,5 +36,25 @@
       ],
       "caption": "post3.txt"
     }
+  ],
+  "photos": [
+    {
+      "post": "carousel",
+      "query": "group runners christmas lights",
+      "photographer": "Stephen Leonardi",
+      "url": "https://www.pexels.com/photo/elite-marathon-runners-at-halfway-point-29840335/"
+    },
+    {
+      "post": "reel1",
+      "query": "runner running uphill road",
+      "photographer": "CRISTIAN CAMILO  ESTRADA",
+      "url": "https://www.pexels.com/photo/outdoor-marathon-runner-on-winding-road-35388284/"
+    },
+    {
+      "post": "reel2",
+      "query": "tired runner sitting bench",
+      "photographer": "Ivan S",
+      "url": "https://www.pexels.com/photo/man-sitting-on-red-and-black-exercise-equipment-4162546/"
+    }
   ]
 }
