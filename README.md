@@ -36,11 +36,11 @@ queue/2026-11-14/
 - Push the batch the evening before. Each post goes out once; a later change to a posted day does nothing.
 
 
-## Two posts a day, a month at a time (30 Nov 2026)
+## Two reels a day, a month at a time (30 Nov 2026)
 
-- Run the workflow **Make a month of posts** (Actions tab > Run workflow) to write and build a whole month: one reel
-  (`post1.mp4`, suggested 07:00) and one carousel (`post3-01.png ...`, suggested 17:00) per day, `mode: "manual"`.
-  `content.json` may leave out `reel2`; `tools/build.js` then builds the two-post day.
+- Run the workflow **Make a month of posts** (Actions tab > Run workflow) to write and build a whole month: two reels
+  (`post1.mp4` suggested 07:00, `post2.mp4` suggested 17:00) per day, `mode: "manual"`. Carousels are off for now (30 Nov 2026).
+  `content.json` may leave out `reel2` and/or `carousel`; `tools/build.js` builds whatever is there.
 - Days that already have a folder are skipped, so it is safe to run again after a failure.
 - The posts are listed in Admin > Posts on www.paceshark.com with download buttons and copy-caption buttons.
   Reels are silent on purpose: add the music when scheduling.

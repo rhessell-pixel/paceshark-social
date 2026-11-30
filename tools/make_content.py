@@ -4,7 +4,7 @@ the 18:00 email never depends on a Claude chat session having usage left (20 Nov
 "usage limit reached" and nothing was made). Needs ANTHROPIC_API_KEY. Skips when queue/<day>/ already has a plan.json or content.json.
     python3 tools/make_content.py            # tomorrow in South African time
     python3 tools/make_content.py 2026-11-21
-    python3 tools/make_content.py --posts 2  # two posts (one reel + one carousel) instead of three
+    python3 tools/make_content.py --posts 2  # two REELS a day (no carousel) instead of two reels + a carousel
     python3 tools/make_content.py --from 2026-12-01 --days 30 --posts 2   # a whole month, one content.json per day
 Prints the day it made, or "exists" when there was nothing to do (month mode prints one line per day)."""
 import argparse, json, os, sys, re, urllib.request
@@ -58,11 +58,12 @@ Answer with ONLY the JSON object, no markdown, in this shape:
  "carousel": {"photo": "...", "slides": [], "caption": "..."}}"""
 
 
-TWO_POSTS = """THIS RUN IS TWO POSTS A DAY, NOT THREE: one reel ("reel1") and one carousel ("carousel"). Do NOT write "reel2".
-Apply the mix to the two posts: at most one race post; at least one post any runner relates to; the run-club angle on about three days in
-seven (either post can carry it). Reel and carousel must be about DIFFERENT topics. Answer with ONLY the JSON object in this shape:
+TWO_POSTS = """THIS RUN IS TWO REELS A DAY, NO CAROUSEL (Ruan, 30 Nov 2026: carousels are not getting anywhere): "reel1" and "reel2" only. Do NOT write a
+"carousel". Apply the mix to the two reels: at most one race post; at least one reel any runner relates to; the run-club angle on about three
+days in seven (either reel can carry it). The two reels must be about DIFFERENT topics and use DIFFERENT formats. Answer with ONLY the JSON
+object in this shape:
 {"reel1": {"photo": "...", "frames": [{"s": "", "b": "", "h": "", "u": ""}], "caption": "..."},
- "carousel": {"photo": "...", "slides": [], "caption": "..."}}"""
+ "reel2": {"photo": "...", "frames": [{"s": "", "b": "", "h": "", "u": ""}], "caption": "..."}}"""
 
 
 # Post formats (30 Nov 2026, from Ruan's study of two backyard-ultra coaches' grids). Each day gets one reel format and one carousel
@@ -83,17 +84,17 @@ CAROUSEL_FORMATS = [
     ("MYTH OR FACT", "myth-busting series: cover 'Myth or fact?', then one myth per slide with the straight answer; general training advice only, nothing medical"),
     ("RACE WEEK CHECKLIST", "checklist carousel: a numbered, tick-it-off list for the last days before a race or a long run, one item per slide, specific and practical"),
 ]
-FORMAT_RULES = """FORMATS TODAY (rotated so the month has variety; use them, but the topic must still be new):
-- reel1 format: {reel}
-- carousel format: {car}
-SERIES LABEL: put the series label '{rlabel}' in the "s" line of the FIRST reel frame and '{clabel}' in the "small" line of the carousel cover, exactly as written, so the post is recognisable in the grid.
-EVERY post: the first frame/cover hook is a bold claim, a number or a question (never a vague opener); the last frame/slide gives ONE reason to comment (examples of the kind: "Comment your long run distance", "Which one are you?", "Tell me your number"), which is the post's single call to action. Do not invent results, quotes, statistics or runner names."""
+FORMAT_RULES = """FORMATS TODAY (rotated so the month has variety; use them, but the topics must still be new):
+- reel1 format: {r1}
+- reel2 format: {r2}
+SERIES LABELS: put the series label '{l1}' in the "s" line of the FIRST frame of reel1 and '{l2}' in the "s" line of the FIRST frame of reel2, exactly as written, so each reel is recognisable in the grid.
+EVERY reel: the first frame hook is a bold claim, a number or a question (never a vague opener); the last frame gives ONE reason to comment (examples of the kind: "Comment your long run distance", "Which one are you?", "Tell me your number"), which is the reel's single call to action. Do not invent results, quotes, statistics or runner names."""
 
 
 def formats_for(day):
     n = datetime.strptime(day, "%Y-%m-%d").toordinal()
-    (rl, rf), (cl, cf) = REEL_FORMATS[n % len(REEL_FORMATS)], CAROUSEL_FORMATS[(n // 2) % len(CAROUSEL_FORMATS)]
-    return FORMAT_RULES.format(reel=rf, car=cf, rlabel=rl, clabel=cl)
+    (l1, f1), (l2, f2) = REEL_FORMATS[n % len(REEL_FORMATS)], REEL_FORMATS[(n + 2) % len(REEL_FORMATS)]
+    return FORMAT_RULES.format(r1=f1, r2=f2, l1=l1, l2=l2)
 
 
 def recent_captions(before=None):
@@ -120,14 +121,15 @@ def recent_captions(before=None):
 def valid(c, posts=3):
     try:
         if posts == 2:
-            c.pop("reel2", None)
-        reels = ("reel1", "reel2") if posts == 3 else ("reel1",)
+            c.pop("carousel", None)
+        reels = ("reel1", "reel2")
         for k in reels:
             fr = c[k]["frames"]
             assert 3 <= len(fr) <= 8 and all(f.get("b") for f in fr) and c[k]["caption"].strip() and c[k].get("photo")
-        sl = c["carousel"]["slides"]
-        assert 5 <= len(sl) <= 9 and sl[0].get("kind") == "cover" and sl[-1].get("kind") == "cta"
-        assert c["carousel"]["caption"].strip() and c["carousel"].get("photo")
+        if posts == 3:
+            sl = c["carousel"]["slides"]
+            assert 5 <= len(sl) <= 9 and sl[0].get("kind") == "cover" and sl[-1].get("kind") == "cta"
+            assert c["carousel"]["caption"].strip() and c["carousel"].get("photo")
         blob = json.dumps(c, ensure_ascii=False)
         assert not re.search(r"[\U0001F300-\U0001FAFF☀-➿]", blob)
         assert not re.search(r"free (program|plan)|\bAI\b|intervals\.icu", blob, re.I)

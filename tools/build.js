@@ -35,8 +35,8 @@ const file = process.argv[2];
 if (!file) { console.error("usage: node tools/build.js queue/YYYY-MM-DD/content.json"); process.exit(1); }
 const dir = path.dirname(path.resolve(file));
 const c = JSON.parse(fs.readFileSync(file, "utf8"));
-// reel2 is optional (Nov 2026): a two-post day is one reel (post1) plus the carousel (post3).
-for (const k of ["reel1", "carousel"]) if (!c[k]) { console.error(`content.json needs "${k}"`); process.exit(1); }
+// reel2 and the carousel are optional (Nov 2026): a day can be two reels (post1, post2), one reel plus a carousel, or all three.
+for (const k of ["reel1"]) if (!c[k]) { console.error(`content.json needs "${k}"`); process.exit(1); }
 const logo = fs.readFileSync(path.join(__dirname, "logo.png")).toString("base64");
 const esc = t => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -97,11 +97,11 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
 
 (async () => {
   const b = await chromium.launch();
-  const coverPhoto = await photoFor("carousel", c.carousel.photo, 1080, 1350);
+  const coverPhoto = c.carousel ? await photoFor("carousel", c.carousel.photo, 1080, 1350) : null;
   const reelKeys = c.reel2 ? ["reel1", "reel2"] : ["reel1"];
   const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
   // Carousel, 1080x1350
-  const slides = c.carousel.slides;
+  const slides = c.carousel ? c.carousel.slides : [];
   let pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   const shots = [];
   for (const [i, s] of slides.entries()) {
@@ -136,11 +136,14 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
   }
   fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
   if (c.reel2) fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
-  fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
-  const posts = c.reel2 ? [
+  if (c.carousel) fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
+  const posts = c.reel2 && c.carousel ? [
     { slot: 1, time: "06:30", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
     { slot: 2, time: "12:30", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" },
     { slot: 3, time: "18:30", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" },
+  ] : c.reel2 ? [
+    { slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
+    { slot: 2, time: "17:00", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" },
   ] : [
     { slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
     { slot: 3, time: "17:00", type: "carousel", mode: "manual", files: shots, caption: "post3.txt" },

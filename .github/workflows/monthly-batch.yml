@@ -1,4 +1,4 @@
-# Makes a whole month of posts in one go (Ruan, 30 Nov 2026: two posts a day, scheduled by hand in one sitting with the music he picks).
+# Makes a whole month of posts in one go (Ruan, 30 Nov 2026: two reels a day, scheduled by hand in one sitting with the music he picks).
 # Run it from the Actions tab: "Make a month of posts" > Run workflow. Leave the start day empty for tomorrow. Needs the repo secret
 # ANTHROPIC_API_KEY (PEXELS_API_KEY adds the faded photos). Days that already have a folder are left alone, so it is safe to run again
 # after a failure: it carries on where it stopped. Progress is committed every 5 days. Then open Admin > Posts on www.paceshark.com.
@@ -14,7 +14,7 @@ on:
         required: false
         default: "30"
       posts:
-        description: "Posts per day (2 = one reel + one carousel, 3 = two reels + one carousel)"
+        description: "Posts per day (2 = two reels, no carousel; 3 = two reels + one carousel)"
         required: false
         default: "2"
 permissions:
