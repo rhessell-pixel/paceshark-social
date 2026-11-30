@@ -65,6 +65,37 @@ seven (either post can carry it). Reel and carousel must be about DIFFERENT topi
  "carousel": {"photo": "...", "slides": [], "caption": "..."}}"""
 
 
+# Post formats (30 Nov 2026, from Ruan's study of two backyard-ultra coaches' grids). Each day gets one reel format and one carousel
+# format, rotated by date so a month has a mix of value, mindset, reframes, humour and community prompts, and every format keeps ONE
+# fixed series label on its first frame ("s" for reels, "small" for the carousel cover) so it is recognisable in the grid.
+# Formats that need real footage, a real runner or real results are not here: this pipeline only makes designed text posts.
+REEL_FORMATS = [
+    ("RUN THE MINDSET", "mindset one-liner: a bold claim that flips a belief (e.g. '3am is not the time to decide', 'Every number you've ever hit was delusional before you hit it' are the KIND of line, never copy them), 4-5 frames, each frame one short line, the last frame a reason to comment"),
+    ("THE MATHS", "reframe with simple numbers: show how a big scary thing is small when split up (a long run is 'only' a few easy chunks; a week is 5 easy days and 2 that matter). Frame 1 states the scary number, the next frames do the sums, the last frame is the reframe"),
+    ("3 TIPS", "tip reel with a big headline: '3 [topic] tips for your next [race type]' (exactly 3 tips, one per frame, numbered), practical and specific"),
+    ("WHO ARE YOU BACKING", "hype or question post: a relatable runner situation or a choice between two options ('Hills or intervals?', 'Morning run or evening run?') and a clear invitation to comment which one they pick"),
+    ("THE DARK SIDE", "honest talk: the part of the sport nobody posts about (the boring training weeks, the doubt at the start line, the niggle you ignore), a contrarian hook like 'The dark side of ...' then 3-4 frames, ending on what to do about it"),
+]
+CAROUSEL_FORMATS = [
+    ("MY 10 ESSENTIALS", "practical list carousel: 'N [things] I take to every [race or long run]' with ONE item per numbered slide and a one-line reason each (kit, fuel, recovery or admin). The cover is a bold headline"),
+    ("GET TO KNOW YOUR", "recurring character series, funny and relatable: 'Get to know your [archetype runner]' (the always-early runner, the strava-segment hunter, the one who never skips the coffee stop). Never a real person. Numbered slides of their habits, ends asking which one the reader is"),
+    ("THE MATHS", "reframe with simple numbers across slides: one big scary number on the cover, then the sums that make it small, ending on the practical takeaway"),
+    ("MYTH OR FACT", "myth-busting series: cover 'Myth or fact?', then one myth per slide with the straight answer; general training advice only, nothing medical"),
+    ("RACE WEEK CHECKLIST", "checklist carousel: a numbered, tick-it-off list for the last days before a race or a long run, one item per slide, specific and practical"),
+]
+FORMAT_RULES = """FORMATS TODAY (rotated so the month has variety; use them, but the topic must still be new):
+- reel1 format: {reel}
+- carousel format: {car}
+SERIES LABEL: put the series label '{rlabel}' in the "s" line of the FIRST reel frame and '{clabel}' in the "small" line of the carousel cover, exactly as written, so the post is recognisable in the grid.
+EVERY post: the first frame/cover hook is a bold claim, a number or a question (never a vague opener); the last frame/slide gives ONE reason to comment (examples of the kind: "Comment your long run distance", "Which one are you?", "Tell me your number"), which is the post's single call to action. Do not invent results, quotes, statistics or runner names."""
+
+
+def formats_for(day):
+    n = datetime.strptime(day, "%Y-%m-%d").toordinal()
+    (rl, rf), (cl, cf) = REEL_FORMATS[n % len(REEL_FORMATS)], CAROUSEL_FORMATS[(n // 2) % len(CAROUSEL_FORMATS)]
+    return FORMAT_RULES.format(reel=rf, car=cf, rlabel=rl, clabel=cl)
+
+
 def recent_captions(before=None):
     """First line of each recent caption. Days made earlier in the same run only have a content.json (the build comes later),
     so those are read from it; this is what stops a month of posts repeating itself."""
@@ -126,7 +157,7 @@ def make_day(day, posts):
     if (folder / "plan.json").exists() or (folder / "content.json").exists():
         return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
-    extra = f"\n\n{TWO_POSTS}" if posts == 2 else ""
+    extra = (f"\n\n{TWO_POSTS}" if posts == 2 else "") + (f"\n\n{formats_for(day)}" if posts == 2 else "")
     prompt = f"{RULES}{extra}\n\nThe posts are for {day} ({wd}). Weekly flavour: blend it in, do not force it.\n\nRecent posts (first lines of captions):\n{recent_captions(before=day)}"
     for attempt in range(4):
         try:
