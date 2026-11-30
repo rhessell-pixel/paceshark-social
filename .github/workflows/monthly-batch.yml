@@ -49,6 +49,9 @@ jobs:
           ARGS="--days ${{ github.event.inputs.days || '30' }} --posts ${{ github.event.inputs.posts || '2' }}"
           [ -n "$START" ] && ARGS="$ARGS --from $START" || ARGS="$ARGS --from $(TZ=Africa/Johannesburg date -d tomorrow +%F)"
           python3 tools/make_content.py $ARGS | tee words.log || echo "failed=1" >> "$GITHUB_OUTPUT"
+      - name: Write the shoot list (things to film yourself)
+        continue-on-error: true
+        run: python3 tools/make_content.py --shoot
       - name: Build every day and commit as we go
         run: |
           git config user.name "paceshark-posts-bot"
@@ -65,7 +68,7 @@ jobs:
               for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
             fi
           done
-          git add queue tools/used-photos.json 2>/dev/null || git add queue
+          git add queue shoot tools/used-photos.json 2>/dev/null || git add queue
           git commit -q -m "Month of posts (monthly workflow)" || true
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - name: Fail the run if some days could not be written
