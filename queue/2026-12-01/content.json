@@ -1,0 +1,26 @@
+{
+  "reel1": {
+    "photo": "runner long empty road",
+    "frames": [
+      { "s": "THE MATHS", "b": "Your first 30 km long run?", "h": "Sounds huge.", "u": "Let's do the sums." },
+      { "s": "STEP 1", "b": "30 km is just", "h": "3 x 10 km", "u": "You've run 10 km plenty of times." },
+      { "s": "THE FIRST 10", "b": "Is your", "h": "warm-up", "u": "Slower than feels right. Chat pace." },
+      { "s": "THE SECOND 10", "b": "Is a normal", "h": "easy run", "u": "Settle in. Start eating and drinking early." },
+      { "s": "THE LAST 10", "b": "Is the only part", "h": "that's hard", "u": "And by then you're two-thirds done." },
+      { "s": "SO REALLY", "b": "It's one hard 10 km", "h": "with a long warm-up", "u": "Same maths works on race day." },
+      { "s": "YOUR TURN", "b": "What's your longest run", "h": "so far?", "u": "Comment your number below." }
+    ],
+    "caption": "Your first 30 km long run sounds huge. Do the sums.\nAn easy warm-up 10, a normal easy 10, and only the last 10 is hard. By then you're two-thirds done.\nComment your longest run so far.\n\n#longrun #marathontraining #runningmindset #tuesdayrun #PaceShark"
+  },
+  "reel2": {
+    "photo": "group runners laughing street",
+    "frames": [
+      { "s": "WHO ARE YOU BACKING", "b": "Club run:", "h": "fast group or social group?", "u": "Every club has both. Pick a side." },
+      { "s": "THE FAST GROUP", "b": "Gone at the", "h": "first robot", "u": "Splits on the watch. Coffee? Maybe, if there's time." },
+      { "s": "THE SOCIAL GROUP", "b": "Talking the", "h": "whole way", "u": "Three stories, two photo stops, first at the coffee table." },
+      { "s": "THE TRUTH", "b": "Every club", "h": "needs both", "u": "Fast runners need easy days. Social runners like a push now and then." },
+      { "s": "YOUR PICK", "b": "Fast or social?", "h": "Tell me below.", "u": "No wrong answer. Mostly." }
+    ],
+    "caption": "Club run: fast group or social group?\nOne is gone at the first robot, the other is first at the coffee table. Every club needs both.\nFast or social? Tell me below.\n\n#runclub #clubrun #runningcommunity #groupruns #PaceShark"
+  }
+}
