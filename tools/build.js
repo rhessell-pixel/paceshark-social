@@ -35,7 +35,8 @@ const file = process.argv[2];
 if (!file) { console.error("usage: node tools/build.js queue/YYYY-MM-DD/content.json"); process.exit(1); }
 const dir = path.dirname(path.resolve(file));
 const c = JSON.parse(fs.readFileSync(file, "utf8"));
-for (const k of ["reel1", "reel2", "carousel"]) if (!c[k]) { console.error(`content.json needs "${k}"`); process.exit(1); }
+// reel2 is optional (Nov 2026): a two-post day is one reel (post1) plus the carousel (post3).
+for (const k of ["reel1", "carousel"]) if (!c[k]) { console.error(`content.json needs "${k}"`); process.exit(1); }
 const logo = fs.readFileSync(path.join(__dirname, "logo.png")).toString("base64");
 const esc = t => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -97,7 +98,8 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
 (async () => {
   const b = await chromium.launch();
   const coverPhoto = await photoFor("carousel", c.carousel.photo, 1080, 1350);
-  const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: await photoFor("reel2", c.reel2.photo, 1080, 1920) };
+  const reelKeys = c.reel2 ? ["reel1", "reel2"] : ["reel1"];
+  const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
   // Carousel, 1080x1350
   const slides = c.carousel.slides;
   let pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });
@@ -112,7 +114,7 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
   }
   // Reel frames, 1080x1920
   pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const r of ["reel1", "reel2"]) {
+  for (const r of reelKeys) {
     const fr = c[r].frames;
     for (const [i, f] of fr.entries()) {
       await pg.setContent(`<style>${base}body{width:1080px;height:1920px}.cover{top:576px}.dots{bottom:160px}</style><body>${i === 0 ? photoBg(reelPhoto[r]) : ""}${brand}${cover(f.s, f.b, f.h, f.u)}${dots(fr.length, i)}<div class="url">www.paceshark.com</div></body>`);
@@ -122,7 +124,7 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
   }
   await b.close();
   // Reels: ~2.8 s a frame with a 0.4 s crossfade, H.264, no audio
-  for (const [r, out] of [["reel1", "post1.mp4"], ["reel2", "post2.mp4"]]) {
+  for (const [r, out] of [["reel1", "post1.mp4"], ["reel2", "post2.mp4"]].filter(([r]) => reelKeys.includes(r))) {
     const n = c[r].frames.length, d = 2.8, x = 0.4, args = ["-y", "-loglevel", "error"];
     for (let i = 1; i <= n; i++) args.push("-loop", "1", "-t", String(d + x), "-i", path.join(dir, `.${r}-${i}.png`));
     const f = []; let last = "[0:v]";
@@ -133,13 +135,17 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
     for (let i = 1; i <= n; i++) fs.rmSync(path.join(dir, `.${r}-${i}.png`), { force: true });
   }
   fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
-  fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
+  if (c.reel2) fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
   fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
-  fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts: [
+  const posts = c.reel2 ? [
     { slot: 1, time: "06:30", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
     { slot: 2, time: "12:30", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" },
     { slot: 3, time: "18:30", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" },
-  ], ...(credits.length ? { photos: credits } : {}) }, null, 2) + "\n");
+  ] : [
+    { slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
+    { slot: 3, time: "17:00", type: "carousel", mode: "manual", files: shots, caption: "post3.txt" },
+  ];
+  fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts, ...(credits.length ? { photos: credits } : {}) }, null, 2) + "\n");
   if (credits.length) fs.writeFileSync(usedFile, JSON.stringify(used, null, 1) + "\n");
-  console.log(`Built ${dir}: 2 reels, ${shots.length} carousel slides, captions, plan.json`);
+  console.log(`Built ${dir}: ${reelKeys.length} reel${reelKeys.length > 1 ? "s" : ""}, ${shots.length} carousel slides, captions, plan.json`);
 })().catch(e => { console.error(e); process.exit(1); });

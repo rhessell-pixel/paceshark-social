@@ -1,0 +1,75 @@
+# Makes a whole month of posts in one go (Ruan, 30 Nov 2026: two posts a day, scheduled by hand in one sitting with the music he picks).
+# Run it from the Actions tab: "Make a month of posts" > Run workflow. Leave the start day empty for tomorrow. Needs the repo secret
+# ANTHROPIC_API_KEY (PEXELS_API_KEY adds the faded photos). Days that already have a folder are left alone, so it is safe to run again
+# after a failure: it carries on where it stopped. Progress is committed every 5 days. Then open Admin > Posts on www.paceshark.com.
+name: Make a month of posts
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day (YYYY-MM-DD), empty = tomorrow"
+        required: false
+      days:
+        description: "How many days"
+        required: false
+        default: "30"
+      posts:
+        description: "Posts per day (2 = one reel + one carousel, 3 = two reels + one carousel)"
+        required: false
+        default: "2"
+permissions:
+  contents: write
+concurrency:
+  group: build-posts
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation >/dev/null
+          npm install --no-save playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Write the words for every day
+        id: words
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "ANTHROPIC_API_KEY secret is not set"; exit 1; }
+          START="${{ github.event.inputs.start }}"
+          ARGS="--days ${{ github.event.inputs.days || '30' }} --posts ${{ github.event.inputs.posts || '2' }}"
+          [ -n "$START" ] && ARGS="$ARGS --from $START" || ARGS="$ARGS --from $(TZ=Africa/Johannesburg date -d tomorrow +%F)"
+          python3 tools/make_content.py $ARGS | tee words.log || echo "failed=1" >> "$GITHUB_OUTPUT"
+      - name: Build every day and commit as we go
+        run: |
+          git config user.name "paceshark-posts-bot"
+          git config user.email "posts-bot@users.noreply.github.com"
+          n=0
+          for f in $(ls queue/*/content.json | sort); do
+            d=$(dirname "$f")
+            [ -f "$d/plan.json" ] && continue
+            node tools/build.js "$f" || { echo "build failed for $d"; continue; }
+            n=$((n+1))
+            if [ $((n % 5)) -eq 0 ]; then
+              git add queue tools/used-photos.json 2>/dev/null || git add queue
+              git commit -q -m "Posts built so far ($n days, monthly workflow)" || true
+              for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            fi
+          done
+          git add queue tools/used-photos.json 2>/dev/null || git add queue
+          git commit -q -m "Month of posts (monthly workflow)" || true
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Fail the run if some days could not be written
+        if: steps.words.outputs.failed == '1'
+        run: |
+          echo "Some days could not be written. Run the workflow again and it carries on where it stopped."
+          exit 1

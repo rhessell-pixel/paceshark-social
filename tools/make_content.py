@@ -4,8 +4,10 @@ the 18:00 email never depends on a Claude chat session having usage left (20 Nov
 "usage limit reached" and nothing was made). Needs ANTHROPIC_API_KEY. Skips when queue/<day>/ already has a plan.json or content.json.
     python3 tools/make_content.py            # tomorrow in South African time
     python3 tools/make_content.py 2026-11-21
-Prints the day it made, or "exists" when there was nothing to do."""
-import json, os, sys, re, urllib.request
+    python3 tools/make_content.py --posts 2  # two posts (one reel + one carousel) instead of three
+    python3 tools/make_content.py --from 2026-12-01 --days 30 --posts 2   # a whole month, one content.json per day
+Prints the day it made, or "exists" when there was nothing to do (month mode prints one line per day)."""
+import argparse, json, os, sys, re, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -56,17 +58,40 @@ Answer with ONLY the JSON object, no markdown, in this shape:
  "carousel": {"photo": "...", "slides": [], "caption": "..."}}"""
 
 
-def recent_captions():
+TWO_POSTS = """THIS RUN IS TWO POSTS A DAY, NOT THREE: one reel ("reel1") and one carousel ("carousel"). Do NOT write "reel2".
+Apply the mix to the two posts: at most one race post; at least one post any runner relates to; the run-club angle on about three days in
+seven (either post can carry it). Reel and carousel must be about DIFFERENT topics. Answer with ONLY the JSON object in this shape:
+{"reel1": {"photo": "...", "frames": [{"s": "", "b": "", "h": "", "u": ""}], "caption": "..."},
+ "carousel": {"photo": "...", "slides": [], "caption": "..."}}"""
+
+
+def recent_captions(before=None):
+    """First line of each recent caption. Days made earlier in the same run only have a content.json (the build comes later),
+    so those are read from it; this is what stops a month of posts repeating itself."""
     out = []
-    for d in sorted((ROOT / "queue").glob("20*"))[-21:]:
-        for f in sorted(d.glob("post*.txt")):
-            out.append(f"[{d.name} {f.stem}] " + f.read_text(encoding="utf-8").strip().split("\n")[0])
+    days = [d for d in sorted((ROOT / "queue").glob("20*")) if before is None or d.name < before][-45:]
+    for d in days:
+        txts = sorted(d.glob("post*.txt"))
+        if txts:
+            for f in txts:
+                out.append(f"[{d.name} {f.stem}] " + f.read_text(encoding="utf-8").strip().split("\n")[0])
+        elif (d / "content.json").exists():
+            try:
+                c = json.loads((d / "content.json").read_text(encoding="utf-8"))
+                for k in ("reel1", "reel2", "carousel"):
+                    if k in c:
+                        out.append(f"[{d.name} {k}] " + str(c[k].get("caption", "")).strip().split("\n")[0])
+            except Exception:
+                pass
     return "\n".join(out) or "(none yet)"
 
 
-def valid(c):
+def valid(c, posts=3):
     try:
-        for k in ("reel1", "reel2"):
+        if posts == 2:
+            c.pop("reel2", None)
+        reels = ("reel1", "reel2") if posts == 3 else ("reel1",)
+        for k in reels:
             fr = c[k]["frames"]
             assert 3 <= len(fr) <= 8 and all(f.get("b") for f in fr) and c[k]["caption"].strip() and c[k].get("photo")
         sl = c["carousel"]["slides"]
@@ -76,7 +101,7 @@ def valid(c):
         assert not re.search(r"[\U0001F300-\U0001FAFF☀-➿]", blob)
         assert not re.search(r"free (program|plan)|\bAI\b|intervals\.icu", blob, re.I)
         # a hook that promises N items must have N numbered frames (hook + N + call to action)
-        for k in ("reel1", "reel2"):
+        for k in reels:
             m = re.search(r"\b(\d)\b", c[k]["frames"][0].get("b", "") + " " + c[k]["frames"][0].get("h", ""))
             if m and int(m.group(1)) >= 3:
                 assert len(c[k]["frames"]) == int(m.group(1)) + 2, "promise count"
@@ -95,24 +120,50 @@ def ask(prompt):
     return json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
 
 
-def main():
-    day = sys.argv[1] if len(sys.argv) > 1 else (datetime.now(SAST) + timedelta(days=1)).strftime("%Y-%m-%d")
+def make_day(day, posts):
+    """Writes queue/<day>/content.json. Returns "made", "exists" or "failed"."""
     folder = ROOT / "queue" / day
     if (folder / "plan.json").exists() or (folder / "content.json").exists():
-        print("exists"); return
+        return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
-    prompt = f"{RULES}\n\nThe posts are for {day} ({wd}). Weekly flavour: blend it in, do not force it.\n\nRecent posts (first lines of captions):\n{recent_captions()}"
+    extra = f"\n\n{TWO_POSTS}" if posts == 2 else ""
+    prompt = f"{RULES}{extra}\n\nThe posts are for {day} ({wd}). Weekly flavour: blend it in, do not force it.\n\nRecent posts (first lines of captions):\n{recent_captions(before=day)}"
     for attempt in range(4):
         try:
             c = ask(prompt)
-            if valid(c):
+            if valid(c, posts):
                 folder.mkdir(parents=True, exist_ok=True)
                 (folder / "content.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-                print(day); return
+                return "made"
             print("attempt", attempt + 1, "invalid, retrying", file=sys.stderr)
         except Exception as e:
             print("attempt", attempt + 1, "failed:", repr(e)[:200], file=sys.stderr)
-    sys.exit("could not make content")
+    return "failed"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("day", nargs="?")
+    ap.add_argument("--from", dest="start")
+    ap.add_argument("--days", type=int, default=1)
+    ap.add_argument("--posts", type=int, default=3, choices=(2, 3))
+    a = ap.parse_args()
+    if a.start or a.days > 1:
+        start = datetime.strptime(a.start or (datetime.now(SAST) + timedelta(days=1)).strftime("%Y-%m-%d"), "%Y-%m-%d")
+        failed = 0
+        for i in range(max(1, min(a.days, 62))):
+            day = (start + timedelta(days=i)).strftime("%Y-%m-%d")
+            r = make_day(day, a.posts)
+            print(f"{day} {r}", flush=True)
+            failed += r == "failed"
+        if failed:
+            sys.exit(f"{failed} day(s) could not be made")
+        return
+    day = a.day or (datetime.now(SAST) + timedelta(days=1)).strftime("%Y-%m-%d")
+    r = make_day(day, a.posts)
+    if r == "failed":
+        sys.exit("could not make content")
+    print(day if r == "made" else "exists")
 
 
 main()
