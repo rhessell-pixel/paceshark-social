@@ -6,7 +6,6 @@ the 18:00 email never depends on a Claude chat session having usage left (20 Nov
     python3 tools/make_content.py 2026-11-21
     python3 tools/make_content.py --posts 2  # two posts (one reel + one carousel) instead of three
     python3 tools/make_content.py --from 2026-12-01 --days 30 --posts 2   # a whole month, one content.json per day
-    python3 tools/make_content.py --shoot    # a list of 8 things for Ruan to film himself (shoot/latest.json), shown in Admin > Posts
 Prints the day it made, or "exists" when there was nothing to do (month mode prints one line per day)."""
 import argparse, json, os, sys, re, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -152,51 +151,6 @@ def ask(prompt):
     return json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
 
 
-SHOOT_RULES = """You write a shoot list for Ruan, an ultra runner in Cape Town who runs PaceShark (www.paceshark.com, @pace.shark), a race-specific
-running training platform. He will film EIGHT short clips himself in one sitting (phone, face to camera, at home or out on a run) and
-add music or captions himself. These are the formats that work for coaches who grow on Instagram: talking-head hook reels, a whiteboard
-explainer, an on-location tip filmed mid-prep (filling a bottle, packing a kit bag), a mindset one-liner, an honest 'the dark side of...'.
-Write 8 DIFFERENT ideas: at least 3 talking-head hooks, 1 whiteboard explainer, 1 on-location tip, 1 mindset one-liner, and the rest your
-choice. Each must be something a runner of any level cares about (pacing, long runs, fuelling, doubt, recovery, race week, trail, heat, the dark),
-at most ONE about a specific race. Under 45 seconds spoken each.
-For each: "title" (short), "format" (talking head | whiteboard | on location | mindset one-liner), "hook" (the first spoken line AND the bold on-screen
-text, one line: a bold claim, a number or a question), "script" (3 to 6 short spoken lines, plain runner-to-runner voice, some humour, written
-so he can say them naturally), "onscreen" (2 to 3 text-box captions that change as he talks), "filming" (one line: where, angle, light,
-what is in shot), "caption" (hook on line 1, one call to action that gives a reason to comment, a blank line, then 3 to 5 fitting hashtags).
-HARD RULES: never mention AI. No emojis. Never invent statistics, results, quotes or names; where Ruan's own real number would help write
-[your real number] as a placeholder. General training advice only, no medical claims. Only www.paceshark.com or "link in bio". Do not repeat
-any title or hook from the previous shoot lists below. Answer with ONLY a JSON object: {"items": [ {"title": "", "format": "", "hook": "",
-"script": ["", ""], "onscreen": ["", ""], "filming": "", "caption": ""} ]}"""
-
-
-def make_shoot_list():
-    folder = ROOT / "shoot"
-    folder.mkdir(exist_ok=True)
-    old = []
-    for f in sorted(folder.glob("20*.json"))[-3:]:
-        try:
-            old += [f"- {i.get('title')}: {i.get('hook')}" for i in json.loads(f.read_text(encoding="utf-8")).get("items", [])]
-        except Exception:
-            pass
-    prompt = f"{SHOOT_RULES}\n\nPrevious shoot lists:\n" + ("\n".join(old) or "(none yet)")
-    ok = lambda c: (isinstance(c.get("items"), list) and 6 <= len(c["items"]) <= 10 and all(
-        i.get("title") and i.get("hook") and isinstance(i.get("script"), list) and len(i["script"]) >= 3 and i.get("caption") for i in c["items"])
-        and not re.search(r"[\U0001F300-\U0001FAFF☀-➿]", json.dumps(c, ensure_ascii=False)) and not re.search(r"\bAI\b|free (program|plan)", json.dumps(c), re.I))
-    for attempt in range(4):
-        try:
-            c = ask(prompt)
-            if ok(c):
-                c["made"] = datetime.now(SAST).strftime("%Y-%m-%d")
-                text = json.dumps(c, ensure_ascii=False, indent=1) + "\n"
-                (folder / "latest.json").write_text(text, encoding="utf-8")
-                (folder / f"{c['made']}.json").write_text(text, encoding="utf-8")
-                return True
-            print("shoot list attempt", attempt + 1, "invalid, retrying", file=sys.stderr)
-        except Exception as e:
-            print("shoot list attempt", attempt + 1, "failed:", repr(e)[:200], file=sys.stderr)
-    return False
-
-
 def make_day(day, posts):
     """Writes queue/<day>/content.json. Returns "made", "exists" or "failed"."""
     folder = ROOT / "queue" / day
@@ -224,13 +178,7 @@ def main():
     ap.add_argument("--from", dest="start")
     ap.add_argument("--days", type=int, default=1)
     ap.add_argument("--posts", type=int, default=3, choices=(2, 3))
-    ap.add_argument("--shoot", action="store_true")
     a = ap.parse_args()
-    if a.shoot:
-        if not make_shoot_list():
-            sys.exit("could not make the shoot list")
-        print("shoot list made")
-        return
     if a.start or a.days > 1:
         start = datetime.strptime(a.start or (datetime.now(SAST) + timedelta(days=1)).strftime("%Y-%m-%d"), "%Y-%m-%d")
         failed = 0
