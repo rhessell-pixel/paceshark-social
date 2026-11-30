@@ -20,5 +20,19 @@
       ],
       "caption": "post2.txt"
     }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner long empty road",
+      "photographer": "Vasilis Karkalas",
+      "url": "https://www.pexels.com/photo/man-running-on-road-in-utah-20902829/"
+    },
+    {
+      "post": "reel2",
+      "query": "group runners laughing street",
+      "photographer": "Christopher Welsch Leveroni",
+      "url": "https://www.pexels.com/photo/urban-marathon-runners-competing-in-race-40958584/"
+    }
   ]
 }
