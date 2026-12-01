@@ -1,0 +1,13 @@
+{
+  "_note": "Big races only, dates checked against organiser / WMM pages on 1 Dec 2026. Used by make_content.py: a race is offered to the prompt when today is within `weeks` weeks of it. Edit dates here when a race moves.",
+  "races": [
+    {"name": "Tokyo Marathon", "date": "2027-03-07", "weeks": 14, "say": "Sunday 7 March 2027"},
+    {"name": "Two Oceans Marathon (Half on Saturday, Ultra on Sunday)", "date": "2027-04-04", "weeks": 18, "say": "Half Saturday 3 April, Ultra Sunday 4 April 2027"},
+    {"name": "Boston Marathon", "date": "2027-04-19", "weeks": 14, "say": "Monday 19 April 2027"},
+    {"name": "Cape Town Marathon", "date": "2027-05-23", "weeks": 24, "say": "Sunday 23 May 2027"},
+    {"name": "Comrades Marathon (the 100th, centenary edition)", "date": "2027-06-13", "weeks": 30, "say": "Sunday 13 June 2027"},
+    {"name": "Berlin Marathon", "date": "2027-09-26", "weeks": 20, "say": "Sunday 26 September 2027"},
+    {"name": "Chicago Marathon", "date": "2027-10-10", "weeks": 20, "say": "Sunday 10 October 2027"},
+    {"name": "New York City Marathon", "date": "2027-11-07", "weeks": 20, "say": "Sunday 7 November 2027"}
+  ]
+}

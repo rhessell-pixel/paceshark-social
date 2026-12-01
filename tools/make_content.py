@@ -97,6 +97,21 @@ def formats_for(day):
     return FORMAT_RULES.format(r1=f1, r2=f2, l1=l1, l2=l2)
 
 
+def big_races_note(day):
+    """Big races (tools/big-races.json) coming up within their window. At most ONE race reel a day; dates only from this list."""
+    try:
+        races = json.loads((ROOT / "tools" / "big-races.json").read_text(encoding="utf-8"))["races"]
+    except Exception:
+        return ""
+    d = datetime.strptime(day, "%Y-%m-%d")
+    up = [r for r in races if 0 < (datetime.strptime(r["date"], "%Y-%m-%d") - d).days <= r["weeks"] * 7]
+    if not up:
+        return ""
+    lines = "\n".join(f"- {r['name']}: {r['say']}" for r in up)
+    return ("\n\nBIG RACES COMING UP (verified dates, the ONLY dates you may state; never state a date for any other race):\n" + lines +
+            "\nOn about one day in four, make ONE reel about one of these, with its date in the caption or a frame. Never more than one race reel a day.")
+
+
 def recent_captions(before=None):
     """First line of each recent caption. Days made earlier in the same run only have a content.json (the build comes later),
     so those are read from it; this is what stops a month of posts repeating itself."""
@@ -159,7 +174,7 @@ def make_day(day, posts):
     if (folder / "plan.json").exists() or (folder / "content.json").exists():
         return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
-    extra = (f"\n\n{TWO_POSTS}" if posts == 2 else "") + (f"\n\n{formats_for(day)}" if posts == 2 else "")
+    extra = (f"\n\n{TWO_POSTS}" if posts == 2 else "") + (f"\n\n{formats_for(day)}" if posts == 2 else "") + big_races_note(day)
     prompt = f"{RULES}{extra}\n\nThe posts are for {day} ({wd}). Weekly flavour: blend it in, do not force it.\n\nRecent posts (first lines of captions):\n{recent_captions(before=day)}"
     for attempt in range(4):
         try:
@@ -199,4 +214,5 @@ def main():
     print(day if r == "made" else "exists")
 
 
-main()
+if __name__ == "__main__":
+    main()
