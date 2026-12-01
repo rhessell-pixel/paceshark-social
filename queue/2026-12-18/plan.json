@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "two runners at the start line",
+      "photographer": "自忎 Dong-hyeon Kim",
+      "url": "https://www.pexels.com/photo/runner-s-view-at-starting-line-on-track-29374361/"
+    },
+    {
+      "post": "reel2",
+      "query": "runner getting ready at sunrise",
+      "photographer": "KoolShooters",
+      "url": "https://www.pexels.com/photo/a-person-ready-to-run-on-the-track-8533208/"
+    }
+  ]
+}

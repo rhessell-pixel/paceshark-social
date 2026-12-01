@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner smiling post run",
+      "photographer": "VANNGO Ng",
+      "url": "https://www.pexels.com/photo/night-marathon-runners-show-joyful-determination-38693224/"
+    },
+    {
+      "post": "reel2",
+      "query": "runner checking watch on road",
+      "photographer": "Christopher Welsch Leveroni",
+      "url": "https://www.pexels.com/photo/focused-runner-competes-in-outdoor-marathon-40369084/"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner on city street early",
+      "photographer": "Tuấn Vũ",
+      "url": "https://www.pexels.com/photo/runners-compete-in-race-under-bright-sunlight-41346918/"
+    },
+    {
+      "post": "reel2",
+      "query": "tired runner on a bench",
+      "photographer": "MART  PRODUCTION",
+      "url": "https://www.pexels.com/photo/a-tired-man-doing-exercise-7880189/"
+    }
+  ]
+}

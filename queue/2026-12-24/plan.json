@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "empty trail at dawn",
+      "photographer": "Muhammed Mamuji",
+      "url": "https://www.pexels.com/photo/tranquil-beach-pathway-at-sunrise-31085367/"
+    },
+    {
+      "post": "reel2",
+      "query": "runner running on country road",
+      "photographer": "rtb3_photography",
+      "url": "https://www.pexels.com/photo/person-running-on-road-in-forest-after-rain-20234190/"
+    }
+  ]
+}

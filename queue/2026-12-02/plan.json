@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner eating banana",
+      "photographer": "Taís Silva",
+      "url": "https://www.pexels.com/photo/fresh-bananas-at-sao-paulo-market-40715022/"
+    },
+    {
+      "post": "reel2",
+      "query": "tired runner sitting on kerb",
+      "photographer": "Reynaldo Yodia",
+      "url": "https://www.pexels.com/photo/a-man-standing-on-a-baseball-field-holding-a-bat-18066205/"
+    }
+  ]
+}

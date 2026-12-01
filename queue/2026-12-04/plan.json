@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner lying on grass exhausted",
+      "photographer": "Kaybee Photography",
+      "url": "https://www.pexels.com/photo/exhausted-runner-resting-on-track-after-race-32084028/"
+    },
+    {
+      "post": "reel2",
+      "query": "runner on long open road",
+      "photographer": "CRISTIAN CAMILO  ESTRADA",
+      "url": "https://www.pexels.com/photo/runner-celebrating-finish-in-marathon-35388241/"
+    }
+  ]
+}

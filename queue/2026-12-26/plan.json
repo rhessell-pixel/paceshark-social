@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner on hill road",
+      "photographer": "Alin Serban",
+      "url": "https://www.pexels.com/photo/solitary-runner-on-scenic-green-hillside-trail-33188520/"
+    },
+    {
+      "post": "reel2",
+      "query": "group of runners at park",
+      "photographer": "Joice Rivas",
+      "url": "https://www.pexels.com/photo/photo-of-a-bearded-man-running-7652102/"
+    }
+  ]
+}

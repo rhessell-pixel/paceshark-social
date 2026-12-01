@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner on trail with friends",
+      "photographer": "CRISTIAN CAMILO  ESTRADA",
+      "url": "https://www.pexels.com/photo/female-runner-leading-a-marathon-in-colombia-38120111/"
+    },
+    {
+      "post": "reel2",
+      "query": "sunrise runner on beach",
+      "photographer": "Pâm Santos",
+      "url": "https://www.pexels.com/photo/three-runners-on-the-beach-at-sunrise-34017306/"
+    }
+  ]
+}

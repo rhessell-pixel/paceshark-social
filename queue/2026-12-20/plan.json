@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner crossing finish line",
+      "photographer": "Tuấn Vũ",
+      "url": "https://www.pexels.com/photo/female-marathon-runner-crossing-finish-line-41346907/"
+    },
+    {
+      "post": "reel2",
+      "query": "runner tying shoes",
+      "photographer": "Franklin Santillan A.",
+      "url": "https://www.pexels.com/photo/runner-prepares-on-rioja-track-in-peru-31381388/"
+    }
+  ]
+}

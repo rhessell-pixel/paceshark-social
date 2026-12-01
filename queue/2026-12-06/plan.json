@@ -1,0 +1,38 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "07:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    },
+    {
+      "slot": 2,
+      "time": "17:00",
+      "type": "reel",
+      "mode": "manual",
+      "files": [
+        "post2.mp4"
+      ],
+      "caption": "post2.txt"
+    }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner doing hill repeats",
+      "photographer": "Alin Serban",
+      "url": "https://www.pexels.com/photo/solo-trail-runner-ascending-foggy-hill-30742916/"
+    },
+    {
+      "post": "reel2",
+      "query": "group of runners at club run",
+      "photographer": "aryapandusedjati .",
+      "url": "https://www.pexels.com/photo/group-of-runners-enjoying-a-morning-jog-outdoors-34712226/"
+    }
+  ]
+}
