@@ -35,38 +35,43 @@
   ],
   "caption": "Running Tokyo on Sunday 7 March 2027? You've got about 12 weeks.\nBuild the long run slowly, and practise your race pace and fuel in training.\nRunning Tokyo? Tell me below.\n\n#TokyoMarathon #marathontraining #worldmarathonmajors #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "tired runner on a bench",
-  "frames": [
+  "slides": [
    {
-    "s": "THE DARK SIDE",
-    "b": "The dark side of",
-    "h": "an easy week",
-    "u": "Nobody tells you it feels weird."
+    "kind": "cover",
+    "small": "THE DARK SIDE",
+    "big": "The dark side of",
+    "hl": "an easy week",
+    "sub": "Nobody tells you it feels weird."
    },
    {
-    "s": "THE GUILT",
-    "b": "You feel like",
-    "h": "you're doing nothing",
-    "u": "That's the point of an easy week."
+    "kind": "cover",
+    "small": "THE GUILT",
+    "big": "You feel like",
+    "hl": "you're doing nothing",
+    "sub": "That's the point of an easy week."
    },
    {
-    "s": "THE FEAR",
-    "b": "You think you're",
-    "h": "losing fitness",
-    "u": "You're not. You're absorbing the work."
+    "kind": "cover",
+    "small": "THE FEAR",
+    "big": "You think you're",
+    "hl": "losing fitness",
+    "sub": "You're not. You're absorbing the work."
    },
    {
-    "s": "THE WIN",
-    "b": "Next week you",
-    "h": "run stronger",
-    "u": "Rest is part of the plan."
+    "kind": "cover",
+    "small": "THE WIN",
+    "big": "Next week you",
+    "hl": "run stronger",
+    "sub": "Rest is part of the plan."
    },
    {
-    "s": "YOUR TURN",
-    "b": "Do you trust",
-    "h": "easy weeks?",
-    "u": "Tell me below."
+    "kind": "cover",
+    "small": "YOUR TURN",
+    "big": "Do you trust",
+    "hl": "easy weeks?",
+    "sub": "Tell me below."
    }
   ],
   "caption": "The dark side of an easy week: you feel guilty, you think you're losing fitness, you're actually absorbing the work.\nRest is part of the plan.\nDo you trust easy weeks? Tell me below.\n\n#easyweek #recoveryweek #runnersmindset #PaceShark"

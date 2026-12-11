@@ -4,6 +4,7 @@ the 18:00 email never depends on a Claude chat session having usage left (20 Nov
 "usage limit reached" and nothing was made). Needs ANTHROPIC_API_KEY. Skips when queue/<day>/ already has a plan.json or content.json.
     python3 tools/make_content.py            # tomorrow in South African time
     python3 tools/make_content.py 2026-11-21
+    python3 tools/make_content.py --posts 1  # DEFAULT FROM 11 DEC 2026: ONE reel a day; every second day (even date ordinal) also a carousel
     python3 tools/make_content.py --posts 2  # two REELS a day (no carousel) instead of two reels + a carousel
     python3 tools/make_content.py --from 2026-12-01 --days 30 --posts 2   # a whole month, one content.json per day
 Prints the day it made, or "exists" when there was nothing to do (month mode prints one line per day)."""
@@ -97,6 +98,31 @@ def formats_for(day):
     return FORMAT_RULES.format(r1=f1, r2=f2, l1=l1, l2=l2)
 
 
+def two_post_day(day):
+    """Every second day (even date ordinal; 12 Dec 2026 was the first) gets a second post: a carousel after the reel."""
+    return datetime.strptime(day, "%Y-%m-%d").toordinal() % 2 == 0
+
+
+ONE_POST = """THIS RUN IS ONE REEL A DAY (Ruan, 11 Dec 2026: three a day was too much; reels matter most). Write "reel1" only. {carousel}
+The reel is silent text frames: brand music is added automatically, so never mention sound or music. Make the first frame stop the scroll.
+Answer with ONLY the JSON object in this shape:
+{{"reel1": {{"photo": "...", "frames": [{{"s": "", "b": "", "h": "", "u": ""}}], "caption": "..."}}{carousel_shape}}}"""
+CAROUSEL_ON = """TODAY IS A TWO-POST DAY: also write "carousel" (5 to 9 slides: a cover, numbered slides, a cta slide, as described above) on a DIFFERENT topic
+from the reel, in the carousel format given below. The reel and the carousel must not repeat each other."""
+CAROUSEL_OFF = """Do NOT write a "carousel" today."""
+
+
+def formats_one(day):
+    n = datetime.strptime(day, "%Y-%m-%d").toordinal()
+    l1, f1 = REEL_FORMATS[n % len(REEL_FORMATS)]
+    txt = f"FORMAT TODAY (rotated for variety; the topic must still be new):\n- reel1 format: {f1}\nSERIES LABEL: put '{l1}' in the \"s\" line of the FIRST frame of reel1, exactly as written.\n"
+    txt += "The first frame hook is a bold claim, a number or a question. The last frame gives ONE reason to comment (that is the single call to action). Do not invent results, quotes, statistics or runner names."
+    if two_post_day(day):
+        l2, f2 = CAROUSEL_FORMATS[(n // 2) % len(CAROUSEL_FORMATS)]
+        txt += f"\n- carousel format: {f2}\nSERIES LABEL: put '{l2}' in the \"small\" line of the carousel cover, exactly as written."
+    return txt
+
+
 def big_races_note(day):
     """Big races (tools/big-races.json) coming up within their window. At most ONE race reel a day; dates only from this list."""
     try:
@@ -133,11 +159,19 @@ def recent_captions(before=None):
     return "\n".join(out) or "(none yet)"
 
 
-def valid(c, posts=3):
+def valid(c, posts=3, day=None):
     try:
+        if posts == 1:
+            c.pop("reel2", None)
+            if not two_post_day(day):
+                c.pop("carousel", None)
+            else:
+                sl = c["carousel"]["slides"]
+                assert 5 <= len(sl) <= 9 and sl[0].get("kind") == "cover" and sl[-1].get("kind") == "cta"
+                assert c["carousel"]["caption"].strip() and c["carousel"].get("photo")
         if posts == 2:
             c.pop("carousel", None)
-        reels = ("reel1", "reel2")
+        reels = ("reel1",) if posts == 1 else ("reel1", "reel2")
         for k in reels:
             fr = c[k]["frames"]
             assert 3 <= len(fr) <= 8 and all(f.get("b") for f in fr) and c[k]["caption"].strip() and c[k].get("photo")
@@ -174,12 +208,16 @@ def make_day(day, posts):
     if (folder / "plan.json").exists() or (folder / "content.json").exists():
         return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
-    extra = (f"\n\n{TWO_POSTS}" if posts == 2 else "") + (f"\n\n{formats_for(day)}" if posts == 2 else "") + big_races_note(day)
+    if posts == 1:
+        tp = two_post_day(day)
+        extra = "\n\n" + ONE_POST.format(carousel=CAROUSEL_ON if tp else CAROUSEL_OFF, carousel_shape=',\n "carousel": {"photo": "...", "slides": [], "caption": "..."}' if tp else "") + f"\n\n{formats_one(day)}" + big_races_note(day)
+    else:
+        extra = (f"\n\n{TWO_POSTS}" if posts == 2 else "") + (f"\n\n{formats_for(day)}" if posts == 2 else "") + big_races_note(day)
     prompt = f"{RULES}{extra}\n\nThe posts are for {day} ({wd}). Weekly flavour: blend it in, do not force it.\n\nRecent posts (first lines of captions):\n{recent_captions(before=day)}"
     for attempt in range(4):
         try:
             c = ask(prompt)
-            if valid(c, posts):
+            if valid(c, posts, day):
                 folder.mkdir(parents=True, exist_ok=True)
                 (folder / "content.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                 return "made"
@@ -194,7 +232,7 @@ def main():
     ap.add_argument("day", nargs="?")
     ap.add_argument("--from", dest="start")
     ap.add_argument("--days", type=int, default=1)
-    ap.add_argument("--posts", type=int, default=3, choices=(2, 3))
+    ap.add_argument("--posts", type=int, default=1, choices=(1, 2, 3))
     a = ap.parse_args()
     if a.start or a.days > 1:
         start = datetime.strptime(a.start or (datetime.now(SAST) + timedelta(days=1)).strftime("%Y-%m-%d"), "%Y-%m-%d")

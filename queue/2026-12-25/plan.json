@@ -2,37 +2,13 @@
   "posts": [
     {
       "slot": 1,
-      "time": "07:00",
+      "time": "17:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
-    },
-    {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
-      "files": [
-        "post2.mp4"
-      ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner on quiet christmas morning road",
-      "photographer": "Brunxs",
-      "url": "https://www.pexels.com/photo/solitary-runner-on-foggy-morning-road-36039941/"
-    },
-    {
-      "post": "reel2",
-      "query": "runner stretching outdoors",
-      "photographer": "Nay Nyo",
-      "url": "https://www.pexels.com/photo/athlete-stretching-on-blue-running-track-31480352/"
     }
   ]
 }

@@ -2,37 +2,13 @@
   "posts": [
     {
       "slot": 1,
-      "time": "07:00",
+      "time": "17:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
-    },
-    {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
-      "files": [
-        "post2.mp4"
-      ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner on beach at dawn",
-      "photographer": "Nate Biddle",
-      "url": "https://www.pexels.com/photo/jogger-on-caloundra-beach-at-sunrise-30449192/"
-    },
-    {
-      "post": "reel2",
-      "query": "runner at sunrise",
-      "photographer": "Shabran Niami",
-      "url": "https://www.pexels.com/photo/morning-jog-along-sunlit-tree-lined-road-38450967/"
     }
   ]
 }

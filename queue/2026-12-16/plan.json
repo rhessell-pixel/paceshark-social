@@ -4,35 +4,25 @@
       "slot": 1,
       "time": "07:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
     },
     {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
+      "slot": 3,
+      "time": "17:30",
+      "type": "carousel",
+      "mode": "auto",
       "files": [
-        "post2.mp4"
+        "post3-01.png",
+        "post3-02.png",
+        "post3-03.png",
+        "post3-04.png",
+        "post3-05.png"
       ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner looking at watch on road",
-      "photographer": "Christopher Welsch Leveroni",
-      "url": "https://www.pexels.com/photo/female-runner-competing-in-urban-marathon-40958617/"
-    },
-    {
-      "post": "reel2",
-      "query": "group of runners laughing",
-      "photographer": "CRISTIAN CAMILO  ESTRADA",
-      "url": "https://www.pexels.com/photo/marathon-runner-in-pereira-colombia-39627782/"
+      "caption": "post3.txt"
     }
   ]
 }

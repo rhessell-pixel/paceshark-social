@@ -35,38 +35,43 @@
   ],
   "caption": "Mountain or flat? Hills make you stronger, flat makes you faster.\nYou need both.\nMountain or flat? Tell me below.\n\n#hillrunning #flatcourse #raceplanning #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "runner looking at distance",
-  "frames": [
+  "slides": [
    {
-    "s": "RUN THE MINDSET",
-    "b": "Next year's you",
-    "h": "starts today",
-    "u": "Not on 1 January."
+    "kind": "cover",
+    "small": "RUN THE MINDSET",
+    "big": "Next year's you",
+    "hl": "starts today",
+    "sub": "Not on 1 January."
    },
    {
-    "s": "THE MYTH",
-    "b": "Monday and 1 January",
-    "h": "are not magic",
-    "u": "Any day is a start."
+    "kind": "cover",
+    "small": "THE MYTH",
+    "big": "Monday and 1 January",
+    "hl": "are not magic",
+    "sub": "Any day is a start."
    },
    {
-    "s": "THE TRUTH",
-    "b": "One easy run today",
-    "h": "beats a big plan tomorrow",
-    "u": "Start small."
+    "kind": "cover",
+    "small": "THE TRUTH",
+    "big": "One easy run today",
+    "hl": "beats a big plan tomorrow",
+    "sub": "Start small."
    },
    {
-    "s": "THE POINT",
-    "b": "Momentum is",
-    "h": "built early",
-    "u": "Even if it's twenty minutes."
+    "kind": "cover",
+    "small": "THE POINT",
+    "big": "Momentum is",
+    "hl": "built early",
+    "sub": "Even if it's twenty minutes."
    },
    {
-    "s": "COMMENT",
-    "b": "When are you",
-    "h": "starting?",
-    "u": "Tell me below."
+    "kind": "cover",
+    "small": "COMMENT",
+    "big": "When are you",
+    "hl": "starting?",
+    "sub": "Tell me below."
    }
   ],
   "caption": "Next year's you starts today. One easy run beats a big plan tomorrow.\nWhen are you starting? Tell me below.\n\n#newyear #startnow #runningmotivation #PaceShark"

@@ -35,38 +35,43 @@
   ],
   "caption": "Two Oceans: half or ultra?\nThe Half is Saturday 3 April 2027 and the Ultra is Sunday 4 April 2027. About 15 weeks to go.\nHalf or ultra? Tell me below.\n\n#TwoOceans #TwoOceansMarathon #runningSA #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "runner getting ready at sunrise",
-  "frames": [
+  "slides": [
    {
-    "s": "RUN THE MINDSET",
-    "b": "The long run is a",
-    "h": "decision, not a mood",
-    "u": "Make it once."
+    "kind": "cover",
+    "small": "RUN THE MINDSET",
+    "big": "The long run is a",
+    "hl": "decision, not a mood",
+    "sub": "Make it once."
    },
    {
-    "s": "THE MYTH",
-    "b": "You don't need to",
-    "h": "feel like it",
-    "u": "Nobody does at 05:00."
+    "kind": "cover",
+    "small": "THE MYTH",
+    "big": "You don't need to",
+    "hl": "feel like it",
+    "sub": "Nobody does at 05:00."
    },
    {
-    "s": "THE DECISION",
-    "b": "Decide on Thursday",
-    "h": "not on Saturday morning",
-    "u": "Sort the kit, the route, the breakfast."
+    "kind": "cover",
+    "small": "THE DECISION",
+    "big": "Decide on Thursday",
+    "hl": "not on Saturday morning",
+    "sub": "Sort the kit, the route, the breakfast."
    },
    {
-    "s": "THE RESULT",
-    "b": "By Saturday",
-    "h": "it's just a task",
-    "u": "No debate, no negotiating."
+    "kind": "cover",
+    "small": "THE RESULT",
+    "big": "By Saturday",
+    "hl": "it's just a task",
+    "sub": "No debate, no negotiating."
    },
    {
-    "s": "COMMENT",
-    "b": "When do you",
-    "h": "decide?",
-    "u": "Tell me below."
+    "kind": "cover",
+    "small": "COMMENT",
+    "big": "When do you",
+    "hl": "decide?",
+    "sub": "Tell me below."
    }
   ],
   "caption": "The long run is a decision, not a mood. Make it on Thursday, not Saturday morning.\nWhen do you decide? Tell me below.\n\n#longrunsunday #decisions #runningmindset #PaceShark"

@@ -4,35 +4,25 @@
       "slot": 1,
       "time": "07:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
     },
     {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
+      "slot": 3,
+      "time": "17:30",
+      "type": "carousel",
+      "mode": "auto",
       "files": [
-        "post2.mp4"
+        "post3-01.png",
+        "post3-02.png",
+        "post3-03.png",
+        "post3-04.png",
+        "post3-05.png"
       ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner on hill road",
-      "photographer": "Alin Serban",
-      "url": "https://www.pexels.com/photo/solitary-runner-on-scenic-green-hillside-trail-33188520/"
-    },
-    {
-      "post": "reel2",
-      "query": "group of runners at park",
-      "photographer": "Joice Rivas",
-      "url": "https://www.pexels.com/photo/photo-of-a-bearded-man-running-7652102/"
+      "caption": "post3.txt"
     }
   ]
 }

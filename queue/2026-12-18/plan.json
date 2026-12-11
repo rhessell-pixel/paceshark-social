@@ -4,35 +4,25 @@
       "slot": 1,
       "time": "07:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
     },
     {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
+      "slot": 3,
+      "time": "17:30",
+      "type": "carousel",
+      "mode": "auto",
       "files": [
-        "post2.mp4"
+        "post3-01.png",
+        "post3-02.png",
+        "post3-03.png",
+        "post3-04.png",
+        "post3-05.png"
       ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "two runners at the start line",
-      "photographer": "自忎 Dong-hyeon Kim",
-      "url": "https://www.pexels.com/photo/runner-s-view-at-starting-line-on-track-29374361/"
-    },
-    {
-      "post": "reel2",
-      "query": "runner getting ready at sunrise",
-      "photographer": "KoolShooters",
-      "url": "https://www.pexels.com/photo/a-person-ready-to-run-on-the-track-8533208/"
+      "caption": "post3.txt"
     }
   ]
 }

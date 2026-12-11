@@ -5,9 +5,11 @@
  *
  *   node tools/build.js queue/2026-11-18/content.json
  *
- * Writes next to the content file: post1.mp4 + post1.txt (reel, 06:30), post2.mp4 + post2.txt (reel, 12:30),
- * post3-01.png ... + post3.txt (carousel, 18:30) and plan.json (reels "manual", carousel "auto").
- * Needs Playwright (chromium) and ffmpeg. Reels are silent on purpose: Ruan adds a trending sound in Instagram.
+ * FROM 11 DEC 2026 (Ruan): ONE reel a day, and every second day a reel + a carousel (content.json has "reel1" and, on those days,
+ * "carousel"). Everything is posted AUTOMATICALLY by the website (mode "auto"). Reels get brand music baked in (tools/music/track-N.m4a,
+ * synthesised from scratch, so nothing to license; ffmpeg mixes it with a fade out). Instagram's API cannot add its own music library.
+ * Writes post1.mp4 + post1.txt (reel), post3-01.png ... + post3.txt (carousel) and plan.json. Old two-reel days (reel2) still build.
+ * Needs Playwright (chromium) and ffmpeg.
  *
  * content.json:
  * {
@@ -95,8 +97,23 @@ async function photoFor(key, query, w, h) {
 const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,${b64}) center/cover;opacity:.5;filter:saturate(.85) contrast(1.05)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.75) 0%,rgba(13,13,13,.35) 30%,rgba(13,13,13,.45) 60%,rgba(13,13,13,.9) 100%)"></div>` : "";
 
+// Brand music (tools/music/track-1..3.m4a): one of three, picked by the day so neighbouring days differ. The picture is copied untouched,
+// the sound is mixed in at a calm level with a 1.5 s fade out, AAC so Instagram accepts it. If it fails the reel stays silent.
+function addMusic(video, secs) {
+  try {
+    const day = Date.parse(path.basename(dir) + "T00:00:00Z") / 86400000;
+    const track = path.join(__dirname, "music", `track-${(Math.abs(Math.floor(day)) % 3) + 1}.m4a`);
+    if (!fs.existsSync(track)) return;
+    const tmp = video + ".tmp.mp4";
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-ss", "4", "-i", track, "-t", String(secs), "-map", "0:v", "-map", "1:a",
+      "-af", `volume=0.85,afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, secs - 1.5).toFixed(2)}:d=1.5`,
+      "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], { stdio: "inherit" });
+    fs.renameSync(tmp, video);
+  } catch (e) { console.warn("music not added:", e.message); }
+}
+
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const coverPhoto = c.carousel ? await photoFor("carousel", c.carousel.photo, 1080, 1350) : null;
   const reelKeys = c.reel2 ? ["reel1", "reel2"] : ["reel1"];
   const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
@@ -132,22 +149,21 @@ const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:u
     f.push(`${last}format=yuv420p,fps=30[out]`);
     args.push("-filter_complex", f.join(";"), "-map", "[out]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", "-an", path.join(dir, out));
     execFileSync("ffmpeg", args, { stdio: "inherit" });
+    addMusic(path.join(dir, out), n * d + x);
     for (let i = 1; i <= n; i++) fs.rmSync(path.join(dir, `.${r}-${i}.png`), { force: true });
   }
   fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
   if (c.reel2) fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
   if (c.carousel) fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
-  const posts = c.reel2 && c.carousel ? [
-    { slot: 1, time: "06:30", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
-    { slot: 2, time: "12:30", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" },
-    { slot: 3, time: "18:30", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" },
-  ] : c.reel2 ? [
-    { slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
-    { slot: 2, time: "17:00", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" },
-  ] : [
-    { slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
-    { slot: 3, time: "17:00", type: "carousel", mode: "manual", files: shots, caption: "post3.txt" },
-  ];
+  // All posts are "auto" (the website posts them at their time). One reel a day at 17:00; on a two-post day the reel goes at 07:00 and the carousel at 17:30.
+  const posts = [];
+  if (c.reel2 && !c.carousel) { // old two-reel days
+    posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
+      { slot: 2, time: "17:00", type: "reel", mode: "auto", files: ["post2.mp4"], caption: "post2.txt" });
+  } else if (c.carousel) {
+    posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
+      { slot: 3, time: "17:30", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" });
+  } else posts.push({ slot: 1, time: "17:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
   fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts, ...(credits.length ? { photos: credits } : {}) }, null, 2) + "\n");
   if (credits.length) fs.writeFileSync(usedFile, JSON.stringify(used, null, 1) + "\n");
   console.log(`Built ${dir}: ${reelKeys.length} reel${reelKeys.length > 1 ? "s" : ""}, ${shots.length} carousel slides, captions, plan.json`);

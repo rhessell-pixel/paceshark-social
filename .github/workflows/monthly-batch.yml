@@ -14,9 +14,9 @@ on:
         required: false
         default: "30"
       posts:
-        description: "Posts per day (2 = two reels, no carousel; 3 = two reels + one carousel)"
+        description: "1 = one reel a day plus a carousel every second day (default); 2 = two reels; 3 = two reels + a carousel"
         required: false
-        default: "2"
+        default: "1"
 permissions:
   contents: write
 concurrency:
@@ -46,7 +46,7 @@ jobs:
         run: |
           [ -n "$ANTHROPIC_API_KEY" ] || { echo "ANTHROPIC_API_KEY secret is not set"; exit 1; }
           START="${{ github.event.inputs.start }}"
-          ARGS="--days ${{ github.event.inputs.days || '30' }} --posts ${{ github.event.inputs.posts || '2' }}"
+          ARGS="--days ${{ github.event.inputs.days || '30' }} --posts ${{ github.event.inputs.posts || '1' }}"
           [ -n "$START" ] && ARGS="$ARGS --from $START" || ARGS="$ARGS --from $(TZ=Africa/Johannesburg date -d tomorrow +%F)"
           python3 tools/make_content.py $ARGS | tee words.log || echo "failed=1" >> "$GITHUB_OUTPUT"
       - name: Build every day and commit as we go

@@ -2,37 +2,13 @@
   "posts": [
     {
       "slot": 1,
-      "time": "07:00",
+      "time": "17:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
-    },
-    {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
-      "files": [
-        "post2.mp4"
-      ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner stopping on road, hands on knees",
-      "photographer": "Adenir Figueiredo Carvalho",
-      "url": "https://www.pexels.com/photo/runner-tying-shoe-on-outdoor-track-in-rio-32996791/"
-    },
-    {
-      "post": "reel2",
-      "query": "runner checking sports watch",
-      "photographer": "VANNGO Ng",
-      "url": "https://www.pexels.com/photo/female-runner-in-night-marathon-event-39343483/"
     }
   ]
 }

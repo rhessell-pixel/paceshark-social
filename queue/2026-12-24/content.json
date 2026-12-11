@@ -35,38 +35,43 @@
   ],
   "caption": "The dark side of an off-season: you feel soft, you think you lost everything.\nStart easy, add a little each week.\nHow's your off-season going? Tell me below.\n\n#offseason #returntorunning #runninglife #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "runner running on country road",
-  "frames": [
+  "slides": [
    {
-    "s": "THE MATHS",
-    "b": "A 100 km ultra",
-    "h": "is just a long day",
-    "u": "Do the sums."
+    "kind": "cover",
+    "small": "THE MATHS",
+    "big": "A 100 km ultra",
+    "hl": "is just a long day",
+    "sub": "Do the sums."
    },
    {
-    "s": "THE FEAR",
-    "b": "100 km sounds",
-    "h": "like a different sport",
-    "u": "It's the same sport, just longer."
+    "kind": "cover",
+    "small": "THE FEAR",
+    "big": "100 km sounds",
+    "hl": "like a different sport",
+    "sub": "It's the same sport, just longer."
    },
    {
-    "s": "THE SPLIT",
-    "b": "Walk the hills,",
-    "h": "eat every 30 minutes",
-    "u": "Treat each hour as its own run."
+    "kind": "cover",
+    "small": "THE SPLIT",
+    "big": "Walk the hills,",
+    "hl": "eat every 30 minutes",
+    "sub": "Treat each hour as its own run."
    },
    {
-    "s": "THE MATHS",
-    "b": "Ten hours is",
-    "h": "ten one-hour runs",
-    "u": "Do each one properly."
+    "kind": "cover",
+    "small": "THE MATHS",
+    "big": "Ten hours is",
+    "hl": "ten one-hour runs",
+    "sub": "Do each one properly."
    },
    {
-    "s": "COMMENT",
-    "b": "What's your longest",
-    "h": "run so far?",
-    "u": "Tell me below."
+    "kind": "cover",
+    "small": "COMMENT",
+    "big": "What's your longest",
+    "hl": "run so far?",
+    "sub": "Tell me below."
    }
   ],
   "caption": "A 100 km ultra is just a lot of 1 km. Walk the hills, eat often, treat each hour as its own run.\nWhat's your longest run so far? Tell me below.\n\n#ultrarunning #100km #longdistance #PaceShark"

@@ -35,38 +35,43 @@
   ],
   "caption": "3 ways to keep running in December: run early, drop the pace, run somewhere new.\nWhich one will you try? Comment 1, 2 or 3.\n\n#holidayrunning #stayconsistent #runningtips #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "tired runner resting",
-  "frames": [
+  "slides": [
    {
-    "s": "THE DARK SIDE",
-    "b": "The dark side of",
-    "h": "Christmas week",
-    "u": "The cheese, the rum balls, the sofa."
+    "kind": "cover",
+    "small": "THE DARK SIDE",
+    "big": "The dark side of",
+    "hl": "Christmas week",
+    "sub": "The cheese, the rum balls, the sofa."
    },
    {
-    "s": "THE FOOD",
-    "b": "You eat like",
-    "h": "you've run a marathon",
-    "u": "You haven't."
+    "kind": "cover",
+    "small": "THE FOOD",
+    "big": "You eat like",
+    "hl": "you've run a marathon",
+    "sub": "You haven't."
    },
    {
-    "s": "THE SOFA",
-    "b": "Two days off",
-    "h": "becomes five",
-    "u": "It happens. Don't spiral."
+    "kind": "cover",
+    "small": "THE SOFA",
+    "big": "Two days off",
+    "hl": "becomes five",
+    "sub": "It happens. Don't spiral."
    },
    {
-    "s": "THE FIX",
-    "b": "One short run",
-    "h": "restarts everything",
-    "u": "Twenty minutes is enough."
+    "kind": "cover",
+    "small": "THE FIX",
+    "big": "One short run",
+    "hl": "restarts everything",
+    "sub": "Twenty minutes is enough."
    },
    {
-    "s": "COMMENT",
-    "b": "What's your Christmas",
-    "h": "running plan?",
-    "u": "Tell me below."
+    "kind": "cover",
+    "small": "COMMENT",
+    "big": "What's your Christmas",
+    "hl": "running plan?",
+    "sub": "Tell me below."
    }
   ],
   "caption": "The dark side of Christmas week: the food, the sofa, the days off that become five.\nOne short run restarts everything.\nWhat's your Christmas running plan? Tell me below.\n\n#christmasrun #holidaytraining #runnerlife #PaceShark"

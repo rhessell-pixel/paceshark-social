@@ -1,4 +1,4 @@
-# Makes tomorrow's two posts (a reel and a carousel; 30 Nov 2026: two a day) every afternoon, on GitHub itself, so the 18:00 email never depends on a Claude chat session
+# Makes tomorrow's post(s) (from 11 Dec 2026: ONE reel a day, plus a carousel every second day; posted automatically with music) every afternoon, on GitHub itself. It never depends on a Claude chat session
 # (20 Nov 2026: the scheduled task failed with "usage limit reached" and nothing was made). Needs the repo secret ANTHROPIC_API_KEY;
 # PEXELS_API_KEY adds the faded photos. Runs at 15:40 SA time and again at 16:40 as a safety net; does nothing when tomorrow's folder
 # already exists (made by the Claude task or by hand). "Run workflow" makes a day by hand (leave the day empty for tomorrow).
@@ -32,7 +32,7 @@ jobs:
         id: words
         run: |
           [ -n "$ANTHROPIC_API_KEY" ] || { echo "ANTHROPIC_API_KEY secret is not set"; exit 1; }
-          out=$(python3 tools/make_content.py --posts 2 ${{ github.event.inputs.day }})
+          out=$(python3 tools/make_content.py --posts 1 ${{ github.event.inputs.day }})
           echo "result=$out" >> "$GITHUB_OUTPUT"; echo "$out"
       - uses: actions/setup-node@v4
         if: steps.words.outputs.result != 'exists'

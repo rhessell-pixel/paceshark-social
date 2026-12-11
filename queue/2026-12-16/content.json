@@ -35,38 +35,43 @@
   ],
   "caption": "A marathon is four quarters. Easy, steady, hold on, race.\nIt feels smaller when you only run the next one.\nWhich quarter hurts you most? Tell me below.\n\n#marathon #marathonpacing #racetips #PaceShark"
  },
- "reel2": {
+ "carousel": {
   "photo": "group of runners laughing",
-  "frames": [
+  "slides": [
    {
-    "s": "WHO ARE YOU BACKING",
-    "b": "Run club coffee:",
-    "h": "before or after?",
-    "u": "Controversial."
+    "kind": "cover",
+    "small": "WHO ARE YOU BACKING",
+    "big": "Run club coffee:",
+    "hl": "before or after?",
+    "sub": "Controversial."
    },
    {
-    "s": "BEFORE",
-    "b": "Fuel up",
-    "h": "and get chatting",
-    "u": "Late for the run, early for the gossip."
+    "kind": "cover",
+    "small": "BEFORE",
+    "big": "Fuel up",
+    "hl": "and get chatting",
+    "sub": "Late for the run, early for the gossip."
    },
    {
-    "s": "AFTER",
-    "b": "Earned it,",
-    "h": "ordered it",
-    "u": "Flat white and a rusk, the reward you ran for."
+    "kind": "cover",
+    "small": "AFTER",
+    "big": "Earned it,",
+    "hl": "ordered it",
+    "sub": "Flat white and a rusk, the reward you ran for."
    },
    {
-    "s": "THE TRUTH",
-    "b": "Either way the",
-    "h": "club sticks around",
-    "u": "It's the coffee that builds the community."
+    "kind": "cover",
+    "small": "THE TRUTH",
+    "big": "Either way the",
+    "hl": "club sticks around",
+    "sub": "It's the coffee that builds the community."
    },
    {
-    "s": "TAG",
-    "b": "Tag your club",
-    "h": "and your order",
-    "u": "Before or after? Tell me below."
+    "kind": "cover",
+    "small": "TAG",
+    "big": "Tag your club",
+    "hl": "and your order",
+    "sub": "Before or after? Tell me below."
    }
   ],
   "caption": "Run club coffee: before or after?\nEither way, the coffee builds the community.\nTag your club and tell me your order.\n\n#runclub #runnersofsouthafrica #coffeerun #PaceShark"

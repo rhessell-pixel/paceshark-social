@@ -4,35 +4,25 @@
       "slot": 1,
       "time": "07:00",
       "type": "reel",
-      "mode": "manual",
+      "mode": "auto",
       "files": [
         "post1.mp4"
       ],
       "caption": "post1.txt"
     },
     {
-      "slot": 2,
-      "time": "17:00",
-      "type": "reel",
-      "mode": "manual",
+      "slot": 3,
+      "time": "17:30",
+      "type": "carousel",
+      "mode": "auto",
       "files": [
-        "post2.mp4"
+        "post3-01.png",
+        "post3-02.png",
+        "post3-03.png",
+        "post3-04.png",
+        "post3-05.png"
       ],
-      "caption": "post2.txt"
-    }
-  ],
-  "photos": [
-    {
-      "post": "reel1",
-      "query": "runner on a quiet hill",
-      "photographer": "CRISTIAN CAMILO  ESTRADA",
-      "url": "https://www.pexels.com/photo/outdoor-trail-runner-in-scenic-forest-landscape-38011344/"
-    },
-    {
-      "post": "reel2",
-      "query": "runner at a start line",
-      "photographer": "Thomas Ronveaux",
-      "url": "https://www.pexels.com/photo/a-close-up-shot-of-an-athlete-on-a-race-track-13159243/"
+      "caption": "post3.txt"
     }
   ]
 }
