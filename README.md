@@ -1,8 +1,7 @@
 > **From 11 Dec 2026 (Ruan): ONE post a day, and every second day two (a reel + a carousel). Everything posts by itself ("auto") and the reels have
 > brand music baked in** (tools/music/track-1..3.m4a, synthesised from scratch, nothing to license; tools/build.js mixes one in with ffmpeg).
 > `python3 tools/make_content.py --posts 1` is now the default (workflows daily-batch and monthly-batch use it). Two-post days are the even
-> date ordinals (12, 14, 16 Dec ...). A reel posts at 17:00 (07:00 on two-post days, with the carousel at 17:30). Instagram's API cannot add its
-> own music library, so the sound is our own; nothing needs doing by hand. Older notes below about manual reels and trending sounds no longer apply.
+> date ordinals (12, 14, 16 Dec ...). Reels post at 19:02 (the South African evening peak, from research on 11 Dec); the second post on a two-post day is a PHOTO carousel at 12:07 (every slide a photo with one short line; each slide's own `photo` words, so the Add-photos workflow fetches one per slide). Music is our own upbeat tracks (126-138 BPM, `python3 tools/make-reel-music.py` remakes them); Instagram's API cannot add its own library. Nothing needs doing by hand. Older notes below about manual reels and trending sounds no longer apply.
 
 # PaceShark daily Instagram posts
 

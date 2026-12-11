@@ -94,7 +94,7 @@ async function photoFor(key, query, w, h) {
   } catch (e) { console.warn(`Pexels "${query}": ${e.message}`); return null; }
 }
 // Faded: the photo at ~45%, darkened top and bottom so the brand, hook and URL stay easy to read.
-const photoBg = b64 => b64 ? `<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,${b64}) center/cover;opacity:.5;filter:saturate(.85) contrast(1.05)"></div>
+const photoBg = (b64, pos = "center", op = .5) => b64 ? `<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,${b64}) ${pos}/cover;opacity:${op};filter:saturate(.85) contrast(1.05)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.75) 0%,rgba(13,13,13,.35) 30%,rgba(13,13,13,.45) 60%,rgba(13,13,13,.9) 100%)"></div>` : "";
 
 // Brand music (tools/music/track-1..3.m4a): one of three, picked by the day so neighbouring days differ. The picture is copied untouched,
@@ -105,7 +105,7 @@ function addMusic(video, secs) {
     const track = path.join(__dirname, "music", `track-${(Math.abs(Math.floor(day)) % 3) + 1}.m4a`);
     if (!fs.existsSync(track)) return;
     const tmp = video + ".tmp.mp4";
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-ss", "4", "-i", track, "-t", String(secs), "-map", "0:v", "-map", "1:a",
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-ss", "0", "-i", track, "-t", String(secs), "-map", "0:v", "-map", "1:a",
       "-af", `volume=0.85,afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, secs - 1.5).toFixed(2)}:d=1.5`,
       "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], { stdio: "inherit" });
     fs.renameSync(tmp, video);
@@ -119,12 +119,17 @@ function addMusic(video, secs) {
   const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
   // Carousel, 1080x1350
   const slides = c.carousel ? c.carousel.slides : [];
+  // PHOTO CAROUSEL (Ruan, 11 Dec 2026): every slide is a real photo with one short line over it. A slide can have its own "photo" search words
+  // (photo-carousel-<n>.jpg is kept); a slide without one reuses the cover photo with a different crop so the slides still differ.
+  const slidePhoto = [];
+  for (const [i, sl] of slides.entries()) slidePhoto.push(i === 0 ? coverPhoto : (sl.photo ? await photoFor(`carousel-${i + 1}`, sl.photo, 1080, 1350) : null) || coverPhoto);
+  const CROPS = ["50% 50%", "20% 30%", "80% 60%", "30% 80%", "70% 20%", "50% 90%", "10% 60%", "90% 40%", "40% 10%"];
   let pg = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   const shots = [];
   for (const [i, s] of slides.entries()) {
     const inner = s.kind ? cover(s.small, s.big, s.hl, s.sub)
       : `<div class="tag">${esc(s.tag)}</div><div class="main"><div class="num">${esc(s.n ?? i)}</div><h1>${esc(s.title)}</h1><h2>${esc(s.head)}</h2><p>${esc(s.body)}</p></div>`;
-    await pg.setContent(`<style>${base}body{width:1080px;height:1350px}.cover{top:430px}.dots{bottom:130px}</style><body>${i === 0 ? photoBg(coverPhoto) : ""}${brand}${inner}${dots(slides.length, i)}<div class="url">www.paceshark.com</div><div class="hint">${i < slides.length - 1 ? "Swipe →" : ""}</div></body>`);
+    await pg.setContent(`<style>${base}body{width:1080px;height:1350px}.cover{top:430px}.dots{bottom:130px}</style><body>${photoBg(slidePhoto[i], CROPS[i % CROPS.length], .75)}${brand}${inner}${dots(slides.length, i)}<div class="url">www.paceshark.com</div><div class="hint">${i < slides.length - 1 ? "Swipe →" : ""}</div></body>`);
     await pg.waitForTimeout(150);
     const name = `post3-${String(i + 1).padStart(2, "0")}.png`;
     await pg.screenshot({ path: path.join(dir, name) }); shots.push(name);
@@ -155,15 +160,15 @@ function addMusic(video, secs) {
   fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
   if (c.reel2) fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
   if (c.carousel) fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
-  // All posts are "auto" (the website posts them at their time). One reel a day at 17:00; on a two-post day the reel goes at 07:00 and the carousel at 17:30.
+  // All posts are "auto" (the website posts them at their time). Times (research 11 Dec 2026): the reel goes up in the SA evening peak at 19:02 (7-9:30 pm is the strongest reel window for South Africa; Buffer also finds Wed 6 pm strong), a second post at lunch, 12:07. Odd minutes on purpose.
   const posts = [];
   if (c.reel2 && !c.carousel) { // old two-reel days
     posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
       { slot: 2, time: "17:00", type: "reel", mode: "auto", files: ["post2.mp4"], caption: "post2.txt" });
   } else if (c.carousel) {
-    posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
-      { slot: 3, time: "17:30", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" });
-  } else posts.push({ slot: 1, time: "17:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
+    posts.push({ slot: 3, time: "12:07", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" },
+      { slot: 1, time: "19:02", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
+  } else posts.push({ slot: 1, time: "19:02", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
   fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts, ...(credits.length ? { photos: credits } : {}) }, null, 2) + "\n");
   if (credits.length) fs.writeFileSync(usedFile, JSON.stringify(used, null, 1) + "\n");
   console.log(`Built ${dir}: ${reelKeys.length} reel${reelKeys.length > 1 ? "s" : ""}, ${shots.length} carousel slides, captions, plan.json`);

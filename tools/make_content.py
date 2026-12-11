@@ -108,7 +108,10 @@ The reel is silent text frames: brand music is added automatically, so never men
 Answer with ONLY the JSON object in this shape:
 {{"reel1": {{"photo": "...", "frames": [{{"s": "", "b": "", "h": "", "u": ""}}], "caption": "..."}}{carousel_shape}}}"""
 CAROUSEL_ON = """TODAY IS A TWO-POST DAY: also write "carousel" (5 to 9 slides: a cover, numbered slides, a cta slide, as described above) on a DIFFERENT topic
-from the reel, in the carousel format given below. The reel and the carousel must not repeat each other."""
+from the reel, in the carousel format given below. The reel and the carousel must not repeat each other.
+THE CAROUSEL IS A PHOTO CAROUSEL: every slide is a full photo with ONE short line over it, so keep each slide's text short (a headline of
+about 8 words, a body of one short sentence at most) and give EVERY slide its own "photo": 2-4 English search words for a different, specific
+stock photo of runners, trails, roads, shoes, kit, food or a finish line (never a real race, brand or famous person, no children)."""
 CAROUSEL_OFF = """Do NOT write a "carousel" today."""
 
 
@@ -169,6 +172,7 @@ def valid(c, posts=3, day=None):
                 sl = c["carousel"]["slides"]
                 assert 5 <= len(sl) <= 9 and sl[0].get("kind") == "cover" and sl[-1].get("kind") == "cta"
                 assert c["carousel"]["caption"].strip() and c["carousel"].get("photo")
+                assert all(x.get("photo") for x in sl[1:]), "every carousel slide needs photo words"
         if posts == 2:
             c.pop("carousel", None)
         reels = ("reel1",) if posts == 1 else ("reel1", "reel2")
