@@ -97,18 +97,29 @@ async function photoFor(key, query, w, h) {
 const photoBg = (b64, pos = "center", op = .5) => b64 ? `<div style="position:absolute;inset:0;background:url(data:image/jpeg;base64,${b64}) ${pos}/cover;opacity:${op};filter:saturate(.85) contrast(1.05)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.75) 0%,rgba(13,13,13,.35) 30%,rgba(13,13,13,.45) 60%,rgba(13,13,13,.9) 100%)"></div>` : "";
 
-// Brand music (tools/music/track-1..3.m4a): one of three, picked by the day so neighbouring days differ. The picture is copied untouched,
-// the sound is mixed in at a calm level with a 1.5 s fade out, AAC so Instagram accepts it. If it fails the reel stays silent.
+// Brand music: every reel gets its OWN track (14 Dec 2026, Ruan: "the same song is being used, needs to be different every time"),
+// made by tools/make-reel-music.py from a seed (brand + day + post), so key, chords, tempo and melody change every time and never
+// match Lekker Hustle's. If that fails, one of the three old tracks (tools/music/track-1..3.m4a). The picture is copied untouched,
+// the sound is mixed in with a 1.5 s fade out, AAC so Instagram accepts it. If everything fails the reel stays silent.
 function addMusic(video, secs) {
   try {
-    const day = Date.parse(path.basename(dir) + "T00:00:00Z") / 86400000;
-    const track = path.join(__dirname, "music", `track-${(Math.abs(Math.floor(day)) % 3) + 1}.m4a`);
+    let track = video + ".music.m4a";
+    try {
+      const py = fs.existsSync("/usr/bin/python3") ? "/usr/bin/python3" : "python3";
+      execFileSync(py, [path.join(__dirname, "make-reel-music.py"), "--seed", `ps-${path.basename(dir)}-${path.basename(video)}`, "--dur", String(secs),
+        "--out", track, "--brand", "ps"], { stdio: "inherit" });
+    } catch (e) {
+      console.warn("own track not made, using a stock one:", e.message);
+      const day = Date.parse(path.basename(dir) + "T00:00:00Z") / 86400000;
+      track = path.join(__dirname, "music", `track-${(Math.abs(Math.floor(day)) % 3) + 1}.m4a`);
+    }
     if (!fs.existsSync(track)) return;
     const tmp = video + ".tmp.mp4";
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-ss", "0", "-i", track, "-t", String(secs), "-map", "0:v", "-map", "1:a",
       "-af", `volume=0.85,afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, secs - 1.5).toFixed(2)}:d=1.5`,
       "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], { stdio: "inherit" });
     fs.renameSync(tmp, video);
+    if (track.endsWith(".music.m4a")) fs.rmSync(track, { force: true });
   } catch (e) { console.warn("music not added:", e.message); }
 }
 

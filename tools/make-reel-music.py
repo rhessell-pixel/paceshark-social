@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""UPBEAT reel music for the PaceShark Instagram reels (11 Dec 2026, Ruan: the flyover tracks were too slow). 126-138 BPM, major keys, energy from the first bar.
+"""UPBEAT reel music for the Instagram reels (11 Dec 2026, Ruan: the flyover tracks were too slow). Major keys, energy from the first bar.
+14 Dec 2026 (Ruan: "the same song is being used, needs to be different every time"): every reel gets its OWN track, made at build time
+from a seed (brand + date + post), so key, chords, tempo, drum feel and melody all change. Usage:
+  make-reel-music.py --seed ps-2026-12-14-1 --dur 22 --out reel-music.m4a [--brand ps|lh]
 Synthesised from scratch (pads, bass, plucks, soft kick), so there is nothing to license. Needs numpy and ffmpeg."""
 import numpy as np, subprocess, sys, os
 SR = 44100
@@ -65,13 +68,34 @@ def track(prog, bpm, seed, dur=75.0, lead=None):
     fade = np.minimum(1, np.arange(len(m)) / (SR * 1.0)); m *= fade[:, None]
     return m
 
-# I-V-vi-IV style major progressions, (root, third, fifth, seventh) midi notes
-C1 = [(48, 52, 55, 59), (55, 59, 62, 66), (57, 60, 64, 67), (53, 57, 60, 64)]   # C  G  Am F
-G1 = [(55, 59, 62, 66), (50, 54, 57, 61), (52, 55, 59, 62), (48, 52, 55, 59)]   # G  D  Em C
-D1 = [(50, 54, 57, 61), (57, 61, 64, 68), (59, 62, 66, 69), (55, 59, 62, 66)]   # D  A  Bm G
-leads = [[[(0, 76), (1, 79), (2, 76), (3, 74)], [(0, 72), (1.5, 74), (2.5, 76)]], [[(0, 79), (0.5, 76), (1, 79), (2, 81)], [(0, 76), (2, 74), (3, 72)]]]
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music"); os.makedirs(out, exist_ok=True)
-for i, (prog, bpm) in enumerate([(C1, 128), (G1, 132), (D1, 138)], 1):
-    pcm = (track(prog, bpm, i * 17, dur=40.0, lead=leads[i % 2]) * 32767).astype("<i2")
-    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "aac", "-b:a", "160k",
-                        os.path.join(out, f"track-{i}.m4a")], input=pcm.tobytes()); print("made", i, p.returncode)
+# Chord progressions as scale degrees in a major key: (root, third, fifth, seventh) offsets from the key's tonic.
+DEG = {"I": (0, 4, 7, 11), "ii": (2, 5, 9, 12), "iii": (4, 7, 11, 14), "IV": (5, 9, 12, 16), "V": (7, 11, 14, 17), "vi": (9, 12, 16, 19)}
+PROGS = [["I", "V", "vi", "IV"], ["vi", "IV", "I", "V"], ["I", "IV", "vi", "V"], ["IV", "I", "V", "vi"], ["I", "vi", "IV", "V"],
+         ["ii", "V", "I", "vi"], ["I", "iii", "IV", "V"], ["IV", "V", "iii", "vi"], ["vi", "V", "IV", "V"], ["I", "V", "IV", "IV"]]
+LEAD_SHAPES = [[[(0, 12), (1, 16), (2, 12), (3, 11)], [(0, 7), (1.5, 9), (2.5, 12)]], [[(0, 16), (0.5, 12), (1, 16), (2, 19)], [(0, 12), (2, 11), (3, 7)]],
+               [[(0, 7), (0.5, 9), (1, 12), (2, 14), (3, 12)], [(0, 16), (2, 14)]], [[(0, 19), (1, 16), (1.5, 14), (2, 12)], [(0, 9), (1, 11), (2, 12), (3, 14)]],
+               [[(0, 12), (0.75, 14), (1.5, 16), (3, 19)], [(0, 21), (1, 19), (2, 16)]], [[(0, 4), (1, 7), (2, 12), (2.5, 11), (3, 7)], [(0, 9), (2, 7)]]]
+def make(seed_text, dur, brand="ps"):
+    import hashlib
+    h = int(hashlib.sha256(seed_text.encode()).hexdigest(), 16)
+    r = np.random.default_rng(h % (2 ** 32))
+    lo, hi = (126, 142) if brand == "ps" else (112, 128)   # PaceShark: faster, running energy. Lekker Hustle: groovier.
+    bpm = int(r.integers(lo, hi + 1))
+    tonic = 45 + int(r.integers(0, 12))                    # any key from A2 up to G#3
+    prog = [tuple(tonic + d for d in DEG[x]) for x in PROGS[int(r.integers(0, len(PROGS)))]]
+    lead = [[(o, tonic + 24 + n) for o, n in bar] for bar in LEAD_SHAPES[int(r.integers(0, len(LEAD_SHAPES)))]]
+    return track(prog, bpm, int(r.integers(1, 10 ** 6)), dur=dur, lead=lead), bpm, tonic
+
+def write(pcm, path):
+    pcm = (pcm * 32767).astype("<i2")
+    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "aac", "-b:a", "160k", path], input=pcm.tobytes())
+    return p.returncode
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed"); ap.add_argument("--dur", type=float, default=30.0); ap.add_argument("--out"); ap.add_argument("--brand", default="ps")
+    a = ap.parse_args()
+    if not a.seed or not a.out: sys.exit("need --seed and --out")
+    pcm, bpm, tonic = make(a.seed, max(6.0, a.dur + 1.0), a.brand)
+    rc = write(pcm, a.out); print(f"music {a.seed}: {bpm} BPM, key {tonic % 12}, rc {rc}"); sys.exit(rc)

@@ -38,7 +38,7 @@ jobs:
           node-version: 20
       - name: Install Playwright and ffmpeg
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation python3-numpy >/dev/null
           npm install --no-save playwright@1.48.2 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - name: Write the words for every day
