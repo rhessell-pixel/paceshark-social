@@ -1,79 +1,21 @@
 {
- "reel1": {
-  "photo": "runner on morning trail",
-  "frames": [
-   {
-    "s": "3 TIPS",
-    "b": "3 ways to keep",
-    "h": "running in December",
-    "u": "Holiday mode is real."
-   },
-   {
-    "s": "WAY 1",
-    "b": "Run early,",
-    "h": "before the day starts",
-    "u": "Done by eight. The rest is holiday."
-   },
-   {
-    "s": "WAY 2",
-    "b": "Drop the pace",
-    "h": "keep the streak",
-    "u": "Short and easy counts."
-   },
-   {
-    "s": "WAY 3",
-    "b": "Run somewhere",
-    "h": "new",
-    "u": "Different road, different mood."
-   },
-   {
-    "s": "YOUR TURN",
-    "b": "Which one",
-    "h": "will you try?",
-    "u": "Comment 1, 2 or 3."
-   }
+ "idea": {
+  "title": "How I keep running in December",
+  "why": "A real runner showing his own early-morning December run is relatable and feels honest, unlike a stock photo.",
+  "shots": [
+   "Your alarm or watch showing the early time",
+   "Lacing your shoes at the door in the half-dark",
+   "5 seconds of your feet on the road or trail, easy pace",
+   "A new route or view you don't usually run",
+   "You after the run, a quick nod or smile to camera"
   ],
-  "caption": "3 ways to keep running in December: run early, drop the pace, run somewhere new.\nWhich one will you try? Comment 1, 2 or 3.\n\n#holidayrunning #stayconsistent #runningtips #PaceShark"
- },
- "carousel": {
-  "photo": "tired runner resting",
-  "slides": [
-   {
-    "kind": "cover",
-    "small": "THE DARK SIDE",
-    "big": "The dark side of",
-    "hl": "Christmas week",
-    "sub": "The cheese, the rum balls, the sofa."
-   },
-   {
-    "kind": "cover",
-    "small": "THE FOOD",
-    "big": "You eat like",
-    "hl": "you've run a marathon",
-    "sub": "You haven't."
-   },
-   {
-    "kind": "cover",
-    "small": "THE SOFA",
-    "big": "Two days off",
-    "hl": "becomes five",
-    "sub": "It happens. Don't spiral."
-   },
-   {
-    "kind": "cover",
-    "small": "THE FIX",
-    "big": "One short run",
-    "hl": "restarts everything",
-    "sub": "Twenty minutes is enough."
-   },
-   {
-    "kind": "cover",
-    "small": "COMMENT",
-    "big": "What's your Christmas",
-    "hl": "running plan?",
-    "sub": "Tell me below."
-   }
+  "text": [
+   "3 ways I keep running in December",
+   "1. Run early, before the day takes over",
+   "2. Drop the pace, keep the streak",
+   "3. Run somewhere new",
+   "Which one will you try?"
   ],
-  "caption": "The dark side of Christmas week: the food, the sofa, the days off that become five.\nOne short run restarts everything.\nWhat's your Christmas running plan? Tell me below.\n\n#christmasrun #holidaytraining #runnerlife #PaceShark"
+  "caption": "3 ways I keep running in December: run early, drop the pace, run somewhere new.\nWhich one will you try? Comment 1, 2 or 3.\n\n#holidayrunning #stayconsistent #runningtips #PaceShark"
  }
 }

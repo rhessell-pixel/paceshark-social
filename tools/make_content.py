@@ -29,8 +29,8 @@ Pick three topics with this mix:
 - AT LEAST ONE post any runner relates to whatever their race: pacing, easy runs, the long run, shoes, niggles and recovery, classic mistakes,
   funny runner habits, signs you're a runner, running in heat, wind or the dark. Broad appeal is what gets shown to non-followers.
 - ONE club post: run clubs in general, so club runners share it and tag their club (tag your run club, signs you've found your club, club
-  etiquette, the people at every club run, why club runners stick with it, how a club's Tuesday session fits a race plan, club vs club
-  because PaceShark has a club leaderboard, starting a run club). Never name or praise a real club, person or result.
+  etiquette, the people at every club run, why club runners stick with it, how a club's Tuesday session fits a race plan, starting a
+  run club). Never name or praise a real club, person or result.
 Any of reel1, reel2 or the carousel can be the club post; rotate which. Reels (06:30 and 12:30) and one carousel (18:30).
 
 REELS: 3 to 8 frames, one short idea per frame. Frame keys: s (small line in capitals), b (big white words), h (green highlight words),
@@ -42,8 +42,7 @@ hook, up to 6 items, call to action).
 CAROUSEL: 5 to 8 slides: a cover {"kind":"cover","small","big","hl","sub"}, numbered slides {"n","tag","title","head","body"}, and a last
 {"kind":"cta","small","big","hl","sub"} slide.
 ONE call to action per post, rotating through: "Save this for your next long run" / "Running [race]? Your course plan: link in bio" /
-"Which race are you training for? Tell me below." / for club posts "Tag your run club" or "Run with a club? Add it on PaceShark: link in bio"
-or "Send this to your club's WhatsApp group".
+"Which race are you training for? Tell me below." / for club posts "Tag your run club" or "Send this to your club's WhatsApp group".
 CAPTIONS: a hook on line 1, one or two short lines, the one call to action, a blank line, then 3 to 5 hashtags that fit THIS post (club posts:
 #runclub #runningclub #runningcommunity; others #runningSA #trailrunningsa #runningtips; the race hashtag only on the race post; and
 #PaceShark). Do not reuse the same hashtag set as the recent posts.
@@ -99,12 +98,30 @@ def formats_for(day):
 
 
 def two_post_day(day):
-    """Every second day (even date ordinal; 12 Dec 2026 was the first) gets a second post: a carousel after the reel."""
-    return datetime.strptime(day, "%Y-%m-%d").toordinal() % 2 == 0
+    """21 Dec 2026: no more carousels (nothing posts itself any more)."""
+    return False
+
+
+def reel_day(day):
+    """21 Dec 2026 (Ruan): a ready-made reel on Monday, Wednesday and Friday; the other days are an idea Ruan makes himself."""
+    return datetime.strptime(day, "%Y-%m-%d").weekday() in (0, 2, 4)
+
+
+IDEA = """TODAY IS A MAKE-IT-YOURSELF DAY (Ruan, 21 Dec 2026). Ruan films or photographs this post himself on his phone and adds a trending
+sound in Instagram, so write NO reel and NO carousel - write "idea" only. Ruan is an ultra runner in Cape Town (he came 2nd at The Rock Ultra
+100 km in Paarl in December 2026, ran the UTCT 100 miler, five full Ironmans and a 3:20 marathon) who trains on Helderberg and Peninsula
+trails and roads; he is the coach behind PaceShark. Real footage of a real runner gets far more reach than stock photos, so the idea must be
+something he can actually shoot in 10 minutes on a normal training day: a clip from his run, his kit laid out, his fuel, a quick tip to
+camera, a before/after, a "day in the life" of training, a trail view with one line of text, a reaction or a myth busted to camera.
+Follow the topic mix, voice and HARD RULES above (no emojis, never invent results or numbers beyond the facts given here, one call to action).
+Answer with ONLY the JSON object in this shape:
+{"idea": {"title": "a few words", "why": "one sentence on why this will stop the scroll",
+ "shots": ["3 to 6 short, concrete clips or photos to take, in order"], "text": ["the on-screen text, one short line per clip, first line the hook"],
+ "caption": "hook on line 1, one or two short lines, the one call to action, blank line, 3-5 hashtags"}}"""
 
 
 ONE_POST = """THIS RUN IS ONE REEL A DAY (Ruan, 11 Dec 2026: three a day was too much; reels matter most). Write "reel1" only. {carousel}
-The reel is silent text frames: brand music is added automatically, so never mention sound or music. Make the first frame stop the scroll.
+The reel is silent text frames: Ruan adds a trending sound himself, so never mention sound or music. Make the first frame stop the scroll.
 Answer with ONLY the JSON object in this shape:
 {{"reel1": {{"photo": "...", "frames": [{{"s": "", "b": "", "h": "", "u": ""}}], "caption": "..."}}{carousel_shape}}}"""
 CAROUSEL_ON = """TODAY IS A TWO-POST DAY: also write "carousel" (5 to 9 slides: a cover, numbered slides, a cta slide, as described above) on a DIFFERENT topic
@@ -154,7 +171,7 @@ def recent_captions(before=None):
         elif (d / "content.json").exists():
             try:
                 c = json.loads((d / "content.json").read_text(encoding="utf-8"))
-                for k in ("reel1", "reel2", "carousel"):
+                for k in ("reel1", "reel2", "carousel", "idea"):
                     if k in c:
                         out.append(f"[{d.name} {k}] " + str(c[k].get("caption", "")).strip().split("\n")[0])
             except Exception:
@@ -164,6 +181,16 @@ def recent_captions(before=None):
 
 def valid(c, posts=3, day=None):
     try:
+        if posts == 1 and day and not reel_day(day):
+            it = c["idea"]
+            for k in ("reel1", "reel2", "carousel"):
+                c.pop(k, None)
+            assert it.get("title") and it.get("why") and it.get("caption", "").strip()
+            assert 3 <= len(it.get("shots") or []) <= 6 and 2 <= len(it.get("text") or []) <= 8
+            blob = json.dumps(c, ensure_ascii=False)
+            assert not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", blob)
+            assert not re.search(r"free (program|plan)|\bAI\b|intervals\.icu", blob, re.I)
+            return True
         if posts == 1:
             c.pop("reel2", None)
             if not two_post_day(day):
@@ -212,7 +239,9 @@ def make_day(day, posts):
     if (folder / "plan.json").exists() or (folder / "content.json").exists():
         return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
-    if posts == 1:
+    if posts == 1 and not reel_day(day):
+        extra = "\n\n" + IDEA + big_races_note(day)
+    elif posts == 1:
         tp = two_post_day(day)
         extra = "\n\n" + ONE_POST.format(carousel=CAROUSEL_ON if tp else CAROUSEL_OFF, carousel_shape=',\n "carousel": {"photo": "...", "slides": [], "caption": "..."}' if tp else "") + f"\n\n{formats_one(day)}" + big_races_note(day)
     else:

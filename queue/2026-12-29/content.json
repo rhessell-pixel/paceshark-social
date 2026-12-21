@@ -1,38 +1,21 @@
 {
- "reel1": {
-  "photo": "runner on long road at sunset",
-  "frames": [
-   {
-    "s": "THE DARK SIDE",
-    "b": "The dark side of",
-    "h": "Comrades training",
-    "u": "Sunday 13 June 2027."
-   },
-   {
-    "s": "THE DATE",
-    "b": "About 24 weeks",
-    "h": "to the start line",
-    "u": "Comrades is Sunday 13 June 2027."
-   },
-   {
-    "s": "THE DOUBT",
-    "b": "You'll wonder if",
-    "h": "you're doing enough",
-    "u": "Everyone does. That's normal."
-   },
-   {
-    "s": "THE GRIND",
-    "b": "Long runs, tired legs,",
-    "h": "early alarms",
-    "u": "The work is boring and repetitive."
-   },
-   {
-    "s": "COMMENT",
-    "b": "Running Comrades?",
-    "h": "Tell me below.",
-    "u": ""
-   }
+ "idea": {
+  "title": "The early alarm of ultra training",
+  "why": "The 'dark side' of training shown with your own early alarm and tired legs is real life every ultra runner recognises.",
+  "shots": [
+   "Your alarm going off in the dark",
+   "Coffee or breakfast in the kitchen before sunrise",
+   "Headlamp or first light on the trail",
+   "A tired-legs moment: stretching or sitting on the stairs after the run",
+   "A short line to camera: the doubt is normal, keep showing up"
   ],
-  "caption": "The dark side of Comrades training: the doubt, the grind, the early alarms. Comrades is Sunday 13 June 2027, about 24 weeks away.\nRunning Comrades? Tell me below.\n\n#Comrades #ComradesMarathon #ultrarunningSA #PaceShark"
+  "text": [
+   "The dark side of ultra training",
+   "The early alarms",
+   "The doubt: am I doing enough?",
+   "Long runs, tired legs",
+   "Training for an ultra this year? Tell me below"
+  ],
+  "caption": "The dark side of ultra training: the doubt, the grind, the early alarms.\nIt's normal. Keep showing up.\nTraining for an ultra this year? Tell me below.\n\n#ultrarunning #ultrarunningSA #trailrunningsa #PaceShark"
  }
 }

@@ -1,26 +1,12 @@
 {
   "posts": [
     {
-      "slot": 3,
-      "time": "12:07",
-      "type": "carousel",
-      "mode": "auto",
-      "files": [
-        "post3-01.png",
-        "post3-02.png",
-        "post3-03.png",
-        "post3-04.png",
-        "post3-05.png"
-      ],
-      "caption": "post3.txt"
-    },
-    {
       "slot": 1,
       "time": "19:02",
-      "type": "reel",
-      "mode": "auto",
+      "type": "idea",
+      "mode": "manual",
       "files": [
-        "post1.mp4"
+        "idea1.txt"
       ],
       "caption": "post1.txt"
     }

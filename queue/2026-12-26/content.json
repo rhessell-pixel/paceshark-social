@@ -1,79 +1,21 @@
 {
- "reel1": {
-  "photo": "runner on hill road",
-  "frames": [
-   {
-    "s": "THE MATHS",
-    "b": "Boxing Day run:",
-    "h": "the sums",
-    "u": "Walk off the pudding."
-   },
-   {
-    "s": "THE MEAL",
-    "b": "Christmas lunch is",
-    "h": "a big meal",
-    "u": "A run won't cancel it. Enjoy it."
-   },
-   {
-    "s": "THE RUN",
-    "b": "A gentle 45 minutes",
-    "h": "is a good reset",
-    "u": "Easy pace, easy mind."
-   },
-   {
-    "s": "THE POINT",
-    "b": "It's not about",
-    "h": "burning it off",
-    "u": "It's about feeling human again."
-   },
-   {
-    "s": "COMMENT",
-    "b": "Boxing Day run",
-    "h": "or sofa?",
-    "u": "Tell me below."
-   }
+ "idea": {
+  "title": "Boxing Day run: feeling human again",
+  "why": "Everyone is on the sofa on Boxing Day; a short real clip of you getting out the door is funny and relatable.",
+  "shots": [
+   "The leftover Christmas food in the fridge or on the table",
+   "You on the sofa, then getting up and grabbing your shoes",
+   "10 seconds of an easy run outside",
+   "Your watch showing roughly 45 minutes",
+   "You back home, relaxed, thumbs up"
+  ],
+  "text": [
+   "Boxing Day run: the sums",
+   "Christmas lunch: a big meal",
+   "A gentle 45 minutes: a good reset",
+   "It's not about burning it off",
+   "Boxing Day run or sofa?"
   ],
   "caption": "Boxing Day run: it's not about burning it off. It's about feeling human again.\nBoxing Day run or sofa? Tell me below.\n\n#boxingdayrun #boxingday #easyrun #PaceShark"
- },
- "carousel": {
-  "photo": "group of runners at park",
-  "slides": [
-   {
-    "kind": "cover",
-    "small": "WHO ARE YOU BACKING",
-    "big": "Boxing Day club run:",
-    "hl": "show up or sleep in?",
-    "sub": "Be honest."
-   },
-   {
-    "kind": "cover",
-    "small": "SHOW UP",
-    "big": "Hungover, full,",
-    "hl": "still there",
-    "sub": "Hero of the club."
-   },
-   {
-    "kind": "cover",
-    "small": "SLEEP IN",
-    "big": "Rested, smug,",
-    "hl": "and honest",
-    "sub": "Also a good choice."
-   },
-   {
-    "kind": "cover",
-    "small": "THE TRUTH",
-    "big": "Whatever you pick,",
-    "hl": "you're a runner",
-    "sub": "The club will still love you."
-   },
-   {
-    "kind": "cover",
-    "small": "TAG",
-    "big": "Tag the one who",
-    "hl": "always turns up",
-    "sub": "Show up or sleep in? Tell me below."
-   }
-  ],
-  "caption": "Boxing Day club run: show up or sleep in?\nWhatever you pick, you're a runner. The club will still love you.\nTag the one who always turns up.\n\n#runclub #boxingday #runningcommunity #PaceShark"
  }
 }

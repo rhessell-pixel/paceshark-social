@@ -1,3 +1,9 @@
+> **From 21 Dec 2026 (Ruan): nothing posts itself any more** (reach fell from 200-500 views to 12-30 once everything was automatic).
+> Monday, Wednesday and Friday: a ready-made reel, SILENT, `mode: "manual"`. The website emails it at 18:00 the evening before; Ruan adds a
+> trending sound and posts it at about 19:00. Tuesday, Thursday, Saturday and Sunday: an **idea** post (`content.json` has `"idea"`:
+> title, why, shots, text, caption; `plan.json` type `"idea"`, file `idea1.txt`), emailed the same way, which Ruan films or photographs
+> himself. No carousels. `tools/make_content.py --posts 1` decides by weekday. The 11 Dec notes below are history.
+
 > **From 11 Dec 2026 (Ruan): ONE post a day, and every second day two (a reel + a carousel). Everything posts by itself ("auto") and the reels have
 > brand music baked in** (tools/music/track-1..3.m4a, synthesised from scratch, nothing to license; tools/build.js mixes one in with ffmpeg).
 > `python3 tools/make_content.py --posts 1` is now the default (workflows daily-batch and monthly-batch use it). Two-post days are the even

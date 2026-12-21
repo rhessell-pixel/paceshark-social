@@ -3,10 +3,10 @@
     {
       "slot": 1,
       "time": "19:02",
-      "type": "reel",
-      "mode": "auto",
+      "type": "idea",
+      "mode": "manual",
       "files": [
-        "post1.mp4"
+        "idea1.txt"
       ],
       "caption": "post1.txt"
     }
