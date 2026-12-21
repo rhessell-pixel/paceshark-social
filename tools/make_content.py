@@ -103,7 +103,7 @@ def two_post_day(day):
 
 
 def reel_day(day):
-    """21 Dec 2026 (Ruan): a ready-made reel on Monday, Wednesday and Friday; the other days are an idea Ruan makes himself."""
+    """21 Dec 2026 (Ruan): a reel that posts itself on Monday, Wednesday and Friday; the other days are an idea Ruan makes himself."""
     return datetime.strptime(day, "%Y-%m-%d").weekday() in (0, 2, 4)
 
 
@@ -121,7 +121,7 @@ Answer with ONLY the JSON object in this shape:
 
 
 ONE_POST = """THIS RUN IS ONE REEL A DAY (Ruan, 11 Dec 2026: three a day was too much; reels matter most). Write "reel1" only. {carousel}
-The reel is silent text frames: Ruan adds a trending sound himself, so never mention sound or music. Make the first frame stop the scroll.
+The reel is silent text frames: brand music is added automatically, so never mention sound or music. Make the first frame stop the scroll.
 Answer with ONLY the JSON object in this shape:
 {{"reel1": {{"photo": "...", "frames": [{{"s": "", "b": "", "h": "", "u": ""}}], "caption": "..."}}{carousel_shape}}}"""
 CAROUSEL_ON = """TODAY IS A TWO-POST DAY: also write "carousel" (5 to 9 slides: a cover, numbered slides, a cta slide, as described above) on a DIFFERENT topic

@@ -123,9 +123,9 @@ function addMusic(video, secs) {
   } catch (e) { console.warn("music not added:", e.message); }
 }
 
-// 21 Dec 2026 (Ruan): reach dropped from 200-500 views to 12-30 once everything posted itself. Now nothing is auto:
-// Mon, Wed, Fri a ready-made reel (SILENT, emailed at 18:00 the evening before; Ruan adds a trending sound and posts it), and on the
-// other days an "idea" (content.json "idea": title, why, shots, text, caption) that Ruan films or photographs himself.
+// 21 Dec 2026 (Ruan): reach dropped from 200-500 views to 12-30 with a post every day. Now: Mon, Wed, Fri a reel that posts itself
+// at 19:02 (with its own brand music), and on the other days an "idea" (content.json "idea": title, why, shots, text, caption),
+// emailed at 18:00 the evening before, that Ruan films or photographs himself and posts with a trending sound.
 function writeIdea() {
   const it = c.idea;
   const lines = [`IDEA: ${it.title}`, "", `WHY IT WORKS: ${it.why}`, "", "WHAT TO FILM OR PHOTOGRAPH:",
@@ -181,7 +181,7 @@ function writeIdea() {
     f.push(`${last}format=yuv420p,fps=30[out]`);
     args.push("-filter_complex", f.join(";"), "-map", "[out]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", "-an", path.join(dir, out));
     execFileSync("ffmpeg", args, { stdio: "inherit" });
-    if (process.env.REEL_MUSIC === "on") addMusic(path.join(dir, out), n * d + x); // 21 Dec 2026: reels are silent - Ruan adds a trending sound
+    addMusic(path.join(dir, out), n * d + x); // reels post themselves, so they carry their own brand music
     for (let i = 1; i <= n; i++) fs.rmSync(path.join(dir, `.${r}-${i}.png`), { force: true });
   }
   fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
@@ -190,12 +190,12 @@ function writeIdea() {
   // All posts are "auto" (the website posts them at their time). Times (research 11 Dec 2026): the reel goes up in the SA evening peak at 19:02 (7-9:30 pm is the strongest reel window for South Africa; Buffer also finds Wed 6 pm strong), a second post at lunch, 12:07. Odd minutes on purpose.
   const posts = [];
   if (c.reel2 && !c.carousel) { // old two-reel days
-    posts.push({ slot: 1, time: "07:00", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" },
-      { slot: 2, time: "17:00", type: "reel", mode: "manual", files: ["post2.mp4"], caption: "post2.txt" });
+    posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
+      { slot: 2, time: "17:00", type: "reel", mode: "auto", files: ["post2.mp4"], caption: "post2.txt" });
   } else if (c.carousel) {
-    posts.push({ slot: 3, time: "12:07", type: "carousel", mode: "manual", files: shots, caption: "post3.txt" },
-      { slot: 1, time: "19:02", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" });
-  } else posts.push({ slot: 1, time: "19:02", type: "reel", mode: "manual", files: ["post1.mp4"], caption: "post1.txt" });
+    posts.push({ slot: 3, time: "12:07", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" },
+      { slot: 1, time: "19:02", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
+  } else posts.push({ slot: 1, time: "19:02", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" });
   fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts, ...(credits.length ? { photos: credits } : {}) }, null, 2) + "\n");
   if (credits.length) fs.writeFileSync(usedFile, JSON.stringify(used, null, 1) + "\n");
   console.log(`Built ${dir}: ${reelKeys.length} reel${reelKeys.length > 1 ? "s" : ""}, ${shots.length} carousel slides, captions, plan.json`);
