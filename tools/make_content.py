@@ -112,10 +112,10 @@ def series_day(day):
     return datetime.strptime(day, "%Y-%m-%d").weekday() == 5
 
 
-SERIES_COVER = {"kind": "cover", "small": "EVERY SATURDAY", "big": "We know something", "hl": "you don't...", "sub": ""}
+SERIES_COVER = {"kind": "cover", "small": "", "big": "We know something", "hl": "you don't...", "sub": ""}  # heading only (Ruan: make them swipe)
 SERIES = """TODAY IS ALSO THE WEEKLY "WE KNOW SOMETHING YOU DON'T..." CAROUSEL (Ruan's signature series). Besides "idea", write "carousel":
-6 to 8 slides. Slide 1 is the cover {"kind": "cover", "small": "EVERY SATURDAY", "big": "We know something", "hl": "you don't...", "sub": "<a short
-teaser line that makes people swipe, max 8 words>"} - keep small, big and hl EXACTLY as written. Slide 2 reveals ONE surprising, genuinely useful
+6 to 8 slides. Slide 1 is the cover and holds ONLY the heading: {"kind": "cover", "small": "", "big": "We know something", "hl": "you don't...", "sub": ""}
+- nothing else on it, so people have to swipe to find out. Slide 2 says what it is about and reveals ONE surprising, genuinely useful
 and TRUE thing about training, racing, recovery, fuelling or reaching a running goal; slides 3 to the last-but-one explain why it works and how to
 use it (numbered slides, one idea each, short text); the last slide is a cta slide ({"kind": "cta", ...}) with ONE call to action. It may be about how
 PaceShark builds plans, using ONLY these true facts: plans are built backwards from the runner's race date; they adapt after every synced run;
@@ -208,7 +208,7 @@ def valid(c, posts=3, day=None):
             if series_day(day):
                 sl = c["carousel"]["slides"]
                 assert 6 <= len(sl) <= 8 and sl[-1].get("kind") == "cta" and c["carousel"]["caption"].strip()
-                sl[0] = dict(SERIES_COVER, sub=str(sl[0].get("sub") or "Swipe to find out")[:60])
+                sl[0] = dict(SERIES_COVER)
                 c["carousel"].setdefault("photo", sl[0].get("photo") or (sl[1].get("photo") if len(sl) > 1 else None) or "runner trail sunrise")
             assert it.get("title") and it.get("why") and it.get("caption", "").strip()
             assert 3 <= len(it.get("shots") or []) <= 6 and 2 <= len(it.get("text") or []) <= 8
