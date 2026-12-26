@@ -1,7 +1,8 @@
 > **From 21 Dec 2026 (Ruan):** Monday, Wednesday and Friday a reel that **posts itself** at 19:02 (`mode: "auto"`, its own brand music baked
 > in). Tuesday, Thursday, Saturday and Sunday an **idea** post (`content.json` has `"idea"`: title, why, shots, text, caption; `plan.json` type
 > `"idea"`, `mode: "manual"`, file `idea1.txt`): the website emails it at 18:00 the evening before and Ruan films or photographs it himself
-> and posts it with a trending sound. No carousels. `tools/make_content.py --posts 1` decides by weekday. The 11 Dec notes below are history.
+> and posts it with a trending sound. **Saturdays** also get the signature carousel "We know something you don't..." (cover fixed in
+> make_content.py SERIES_COVER), posted automatically at 12:07 without music (Ruan adds a sound when he edits it). No other carousels. `tools/make_content.py --posts 1` decides by weekday. The 11 Dec notes below are history.
 
 > **From 11 Dec 2026 (Ruan): ONE post a day, and every second day two (a reel + a carousel). Everything posts by itself ("auto") and the reels have
 > brand music baked in** (tools/music/track-1..3.m4a, synthesised from scratch, nothing to license; tools/build.js mixes one in with ffmpeg).

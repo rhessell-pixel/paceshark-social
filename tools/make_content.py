@@ -107,6 +107,26 @@ def reel_day(day):
     return datetime.strptime(day, "%Y-%m-%d").weekday() in (0, 2, 4)
 
 
+def series_day(day):
+    """26 Dec 2026 (Ruan): every Saturday the "We know something you don't..." carousel posts itself at 12:07, next to the idea."""
+    return datetime.strptime(day, "%Y-%m-%d").weekday() == 5
+
+
+SERIES_COVER = {"kind": "cover", "small": "EVERY SATURDAY", "big": "We know something", "hl": "you don't...", "sub": ""}
+SERIES = """TODAY IS ALSO THE WEEKLY "WE KNOW SOMETHING YOU DON'T..." CAROUSEL (Ruan's signature series). Besides "idea", write "carousel":
+6 to 8 slides. Slide 1 is the cover {"kind": "cover", "small": "EVERY SATURDAY", "big": "We know something", "hl": "you don't...", "sub": "<a short
+teaser line that makes people swipe, max 8 words>"} - keep small, big and hl EXACTLY as written. Slide 2 reveals ONE surprising, genuinely useful
+and TRUE thing about training, racing, recovery, fuelling or reaching a running goal; slides 3 to the last-but-one explain why it works and how to
+use it (numbered slides, one idea each, short text); the last slide is a cta slide ({"kind": "cta", ...}) with ONE call to action. It may be about how
+PaceShark builds plans, using ONLY these true facts: plans are built backwards from the runner's race date; they adapt after every synced run;
+easy runs are kept to about half the long run; the last long run comes 5 to 9 days before race day and is shorter than the biggest ones; race week
+ends with a short 3 km shakeout the day before; hard sessions are never on back-to-back days; there are lighter recovery weeks; runners do a
+weekly check-in. Never invent statistics, studies, quotes, results or runner names. Give every slide its own "photo" (2-4 English search words,
+runners, trails, roads, shoes, kit, food, finish lines; no real race, brand, famous person or children). The carousel and the idea must be
+different topics. Caption: hook on line 1, one or two short lines, the call to action, blank line, 3-5 hashtags including #weknowsomethingyoudont.
+Answer with ONE JSON object holding both "idea" and "carousel"."""
+
+
 IDEA = """TODAY IS A MAKE-IT-YOURSELF DAY (Ruan, 21 Dec 2026). Ruan films or photographs this post himself on his phone and adds a trending
 sound in Instagram, so write NO reel and NO carousel - write "idea" only. Ruan is an ultra runner in Cape Town (he came 2nd at The Rock Ultra
 100 km in Paarl in December 2026, ran the UTCT 100 miler, five full Ironmans and a 3:20 marathon) who trains on Helderberg and Peninsula
@@ -183,8 +203,13 @@ def valid(c, posts=3, day=None):
     try:
         if posts == 1 and day and not reel_day(day):
             it = c["idea"]
-            for k in ("reel1", "reel2", "carousel"):
+            for k in ("reel1", "reel2") + (() if series_day(day) else ("carousel",)):
                 c.pop(k, None)
+            if series_day(day):
+                sl = c["carousel"]["slides"]
+                assert 6 <= len(sl) <= 8 and sl[-1].get("kind") == "cta" and c["carousel"]["caption"].strip()
+                sl[0] = dict(SERIES_COVER, sub=str(sl[0].get("sub") or "Swipe to find out")[:60])
+                c["carousel"].setdefault("photo", sl[0].get("photo") or (sl[1].get("photo") if len(sl) > 1 else None) or "runner trail sunrise")
             assert it.get("title") and it.get("why") and it.get("caption", "").strip()
             assert 3 <= len(it.get("shots") or []) <= 6 and 2 <= len(it.get("text") or []) <= 8
             blob = json.dumps(c, ensure_ascii=False)
@@ -240,7 +265,7 @@ def make_day(day, posts):
         return "exists"
     wd = FLAVOUR[datetime.strptime(day, "%Y-%m-%d").weekday()]
     if posts == 1 and not reel_day(day):
-        extra = "\n\n" + IDEA + big_races_note(day)
+        extra = "\n\n" + IDEA + ("\n\n" + SERIES if series_day(day) else "") + big_races_note(day)
     elif posts == 1:
         tp = two_post_day(day)
         extra = "\n\n" + ONE_POST.format(carousel=CAROUSEL_ON if tp else CAROUSEL_OFF, carousel_shape=',\n "carousel": {"photo": "...", "slides": [], "caption": "..."}' if tp else "") + f"\n\n{formats_one(day)}" + big_races_note(day)

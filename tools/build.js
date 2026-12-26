@@ -134,16 +134,22 @@ function writeIdea() {
   fs.writeFileSync(path.join(dir, "idea1.txt"), lines.join("\n") + "\n");
   fs.writeFileSync(path.join(dir, "post1.txt"), it.caption.trim() + "\n");
   const posts = [{ slot: 1, time: "19:02", type: "idea", mode: "manual", files: ["idea1.txt"], caption: "post1.txt" }];
-  fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts }, null, 2) + "\n");
-  console.log(`Built ${dir}: idea post (make it yourself), caption, plan.json`);
+  if (!c.carousel) {
+    fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify({ posts }, null, 2) + "\n");
+    console.log(`Built ${dir}: idea post (make it yourself), caption, plan.json`);
+  }
+  return posts;
 }
 
 (async () => {
-  if (c.idea) return writeIdea();
+  // Saturday (26 Dec 2026, Ruan): the idea for him to film PLUS the "We know something you don't..." carousel, which posts itself
+  // at 12:07 (no music; Ruan adds a sound when he edits it). Any other idea day is the idea alone.
+  const ideaPosts = c.idea ? writeIdea() : null;
+  if (c.idea && !c.carousel) return;
   const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const coverPhoto = c.carousel ? await photoFor("carousel", c.carousel.photo, 1080, 1350) : null;
-  const reelKeys = c.reel2 ? ["reel1", "reel2"] : ["reel1"];
-  const reelPhoto = { reel1: await photoFor("reel1", c.reel1.photo, 1080, 1920), reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
+  const reelKeys = !c.reel1 ? [] : c.reel2 ? ["reel1", "reel2"] : ["reel1"];
+  const reelPhoto = { reel1: c.reel1 ? await photoFor("reel1", c.reel1.photo, 1080, 1920) : null, reel2: c.reel2 ? await photoFor("reel2", c.reel2.photo, 1080, 1920) : null };
   // Carousel, 1080x1350
   const slides = c.carousel ? c.carousel.slides : [];
   // PHOTO CAROUSEL (Ruan, 11 Dec 2026): every slide is a real photo with one short line over it. A slide can have its own "photo" search words
@@ -184,12 +190,13 @@ function writeIdea() {
     addMusic(path.join(dir, out), n * d + x); // reels post themselves, so they carry their own brand music
     for (let i = 1; i <= n; i++) fs.rmSync(path.join(dir, `.${r}-${i}.png`), { force: true });
   }
-  fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
+  if (c.reel1) fs.writeFileSync(path.join(dir, "post1.txt"), c.reel1.caption.trim() + "\n");
   if (c.reel2) fs.writeFileSync(path.join(dir, "post2.txt"), c.reel2.caption.trim() + "\n");
   if (c.carousel) fs.writeFileSync(path.join(dir, "post3.txt"), c.carousel.caption.trim() + "\n");
   // All posts are "auto" (the website posts them at their time). Times (research 11 Dec 2026): the reel goes up in the SA evening peak at 19:02 (7-9:30 pm is the strongest reel window for South Africa; Buffer also finds Wed 6 pm strong), a second post at lunch, 12:07. Odd minutes on purpose.
   const posts = [];
-  if (c.reel2 && !c.carousel) { // old two-reel days
+  if (ideaPosts) posts.push({ slot: 3, time: "12:07", type: "carousel", mode: "auto", files: shots, caption: "post3.txt" }, ...ideaPosts);
+  else if (c.reel2 && !c.carousel) { // old two-reel days
     posts.push({ slot: 1, time: "07:00", type: "reel", mode: "auto", files: ["post1.mp4"], caption: "post1.txt" },
       { slot: 2, time: "17:00", type: "reel", mode: "auto", files: ["post2.mp4"], caption: "post2.txt" });
   } else if (c.carousel) {
