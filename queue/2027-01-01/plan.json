@@ -10,5 +10,13 @@
       ],
       "caption": "post1.txt"
     }
+  ],
+  "photos": [
+    {
+      "post": "reel1",
+      "query": "runner sweating sunny road",
+      "photographer": "Artūras Kokorevas",
+      "url": "https://www.pexels.com/photo/energetic-runner-competing-in-vilnius-marathon-40326893/"
+    }
   ]
 }
