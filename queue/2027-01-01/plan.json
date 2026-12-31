@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "slot": 1,
+      "time": "19:02",
+      "type": "reel",
+      "mode": "auto",
+      "files": [
+        "post1.mp4"
+      ],
+      "caption": "post1.txt"
+    }
+  ]
+}
