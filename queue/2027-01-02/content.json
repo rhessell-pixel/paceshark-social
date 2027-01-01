@@ -1,0 +1,34 @@
+{
+ "carousel": {
+  "photo": "runner on mountain trail",
+  "slides": [
+   {"kind": "cover", "small": "", "big": "We know something", "hl": "you don't...", "sub": ""},
+   {"n": 1, "tag": "THE SECRET", "title": "Plan trail long runs in hours, not kilometres", "head": "The clock beats the map.", "body": "On trails, time on your feet is the number that matters.", "photo": "trail runner climbing rocky path"},
+   {"n": 2, "tag": "WHY", "title": "Ten trail kilometres are never ten road kilometres", "head": "Climbs, rocks and mud slow every step.", "body": "The same distance can take far longer.", "photo": "muddy trail running shoes"},
+   {"n": 3, "tag": "WHY", "title": "Your body counts effort, not distance", "head": "Time at easy effort is what builds you.", "body": "Chasing road pace on a mountain turns easy into hard.", "photo": "runner hiking steep mountain slope"},
+   {"n": 4, "tag": "HOW", "title": "Pick a time, not a route length", "head": "Say two hours, not 20 km.", "body": "Walk the steep climbs and keep it conversational.", "photo": "runners walking up hill trail"},
+   {"n": 5, "tag": "HOW", "title": "Fuel by the clock too", "head": "Eat and drink at set times.", "body": "Not when you reach a certain kilometre.", "photo": "runner drinking water on trail"},
+   {"kind": "cta", "small": "YOUR NEXT TRAIL LONG RUN", "big": "Save this", "hl": "before Saturday", "sub": "Set the time. Forget the kilometres."}
+  ],
+  "caption": "On trails, the clock matters more than the kilometres.\nPlan your long run in hours, keep the effort easy and walk the steep bits.\nSave this for your next trail long run.\n\n#weknowsomethingyoudont #trailrunningsa #longrun #trailrunning #PaceShark"
+ },
+ "idea": {
+  "title": "What I eat before a long run",
+  "why": "Every runner wonders what others eat before a long run, and a real, simple breakfast on camera is relatable and gets people sharing theirs.",
+  "shots": [
+   "Early morning kitchen, lights on, shoes by the door",
+   "Making your usual pre-long-run breakfast, close up",
+   "Eating it at the table, watch on, kit ready",
+   "Filling your bottles or packing your fuel for the run",
+   "Walking out the door and the first few steps of the run"
+  ],
+  "text": [
+   "What I eat before a long run",
+   "Simple, nothing fancy",
+   "Something my stomach knows",
+   "Fuel packed for the run too",
+   "Nothing new on race day. Practise it now."
+  ],
+  "caption": "What I eat before a long run: simple food my stomach already knows.\nPractise your breakfast on long runs, so race morning holds no surprises.\nWhat do you eat before a long run? Tell me below.\n\n#longrunday #runningfuel #runningSA #PaceShark"
+ }
+}
