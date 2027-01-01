@@ -26,5 +26,43 @@
       ],
       "caption": "post1.txt"
     }
+  ],
+  "photos": [
+    {
+      "post": "carousel",
+      "query": "runner on mountain trail",
+      "photographer": "Alin Serban",
+      "url": "https://www.pexels.com/photo/trail-runner-exploring-scenic-mountain-landscape-29116008/"
+    },
+    {
+      "post": "carousel-2",
+      "query": "trail runner climbing rocky path",
+      "photographer": "Jonathan Borba",
+      "url": "https://www.pexels.com/photo/hikers-ascending-rocky-path-in-vestland-norway-33564834/"
+    },
+    {
+      "post": "carousel-3",
+      "query": "muddy trail running shoes",
+      "photographer": "CRISTIAN CAMILO  ESTRADA",
+      "url": "https://www.pexels.com/photo/trail-runners-navigating-muddy-path-in-nature-38011345/"
+    },
+    {
+      "post": "carousel-4",
+      "query": "runner hiking steep mountain slope",
+      "photographer": "Lan Yao",
+      "url": "https://www.pexels.com/photo/brown-mountain-covered-with-fog-9383561/"
+    },
+    {
+      "post": "carousel-5",
+      "query": "runners walking up hill trail",
+      "photographer": "DO TRUONG  NGHIAX",
+      "url": "https://www.pexels.com/photo/trail-runners-racing-up-forested-hill-34278311/"
+    },
+    {
+      "post": "carousel-6",
+      "query": "runner drinking water on trail",
+      "photographer": "Kamaji Ogino",
+      "url": "https://www.pexels.com/photo/traveler-drinking-water-in-park-5064598/"
+    }
   ]
 }
